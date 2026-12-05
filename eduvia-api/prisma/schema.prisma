@@ -22,6 +22,7 @@ enum VerificationStatus {
   MENUNGGU_PENINJAUAN
   TERVERIFIKASI
   DITOLAK
+  PERLU_PERBAIKAN
 }
 
 enum DocumentType {
@@ -41,6 +42,7 @@ model User {
 
   teacherProfile    TeacherProfile?
   refreshTokens     RefreshToken[]
+  reviewedSubmissions VerificationSubmission[] @relation("Reviewer")
 }
 
 model TeacherProfile {
@@ -48,6 +50,7 @@ model TeacherProfile {
   userId               String         @unique
   user                 User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   verificationStatus   VerificationStatus @default(MENUNGGU_PENINJAUAN)
+  verifiedAt           DateTime?
   serviceRadiusKm      Int            @default(5)
   hourlyRate           Float?
   baseLatitude         Float?
@@ -64,6 +67,9 @@ model VerificationSubmission {
   teacherProfile        TeacherProfile  @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
   status                VerificationStatus @default(MENUNGGU_PENINJAUAN)
   submittedAt           DateTime        @default(now())
+  reviewerId            String?
+  reviewer              User?           @relation("Reviewer", fields: [reviewerId], references: [id])
+  reviewedAt            DateTime?
   documents             VerificationDocument[]
 }
 

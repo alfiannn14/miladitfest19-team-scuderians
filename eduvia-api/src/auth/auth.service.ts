@@ -26,7 +26,10 @@ export class AuthService {
   /* LOGIN                                                              */
   /* ------------------------------------------------------------------ */
   async login(email: string, password: string): Promise<AuthSessionResponse> {
-    const user = await this.prisma.user.findUnique({ where: { email } });
+    const user = await this.prisma.user.findUnique({
+      where: { email },
+      include: { teacherProfile: true },
+    });
 
     if (!user || !(await this.comparePassword(password, user.password))) {
       throw new AuthError(
@@ -40,6 +43,18 @@ export class AuthService {
       throw new AuthError(
         'ACCOUNT_INACTIVE',
         'Akun tidak aktif',
+        HttpStatus.FORBIDDEN,
+      );
+    }
+
+    // Pengajar harus sudah diverifikasi oleh admin sebelum bisa login
+    if (
+      user.role === 'PENGAJAR' &&
+      (!user.teacherProfile || user.teacherProfile.verificationStatus !== 'TERVERIFIKASI')
+    ) {
+      throw new AuthError(
+        'TEACHER_NOT_VERIFIED',
+        'Akun pengajar belum diverifikasi oleh administrator',
         HttpStatus.FORBIDDEN,
       );
     }
