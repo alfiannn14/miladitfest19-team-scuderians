@@ -4,11 +4,13 @@ import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LoginSchema } from '@/lib/validations';
 import { login } from '@/services/auth.service';
+import { useSession } from '@/lib/session';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { login: sessionLogin } = useSession();
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -48,7 +50,9 @@ export default function LoginPage() {
           return;
         }
 
-        await login(parsed.data.email, parsed.data.password);
+        await sessionLogin(parsed.data.email, parsed.data.password);
+
+        // Role-based redirect
         router.push('/');
       } catch (error: unknown) {
         const code =
@@ -64,13 +68,14 @@ export default function LoginPage() {
           INVALID_CREDENTIALS: 'Email atau password salah.',
           ACCOUNT_INACTIVE: 'Akun tidak aktif.',
           INVALID_TOKEN: 'Sesi tidak valid. Silakan masuk lagi.',
+          TEACHER_NOT_VERIFIED: 'Akun pengajar belum diverifikasi oleh administrator.',
         };
         setMessage(messages[code ?? ''] || 'Terjadi kesalahan saat masuk.');
       } finally {
         setLoading(false);
       }
     },
-    [formData, errors, router],
+    [formData, errors, router, sessionLogin],
   );
 
   return (
