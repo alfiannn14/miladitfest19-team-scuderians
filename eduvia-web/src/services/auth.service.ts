@@ -1,6 +1,5 @@
 import axios from 'axios';
-import type { LoginInput } from '@/lib/validations';
-import type { RegisterPencariInput, RegisterPengajarInput } from '@/lib/validations';
+import type { RegisterPencariInput, RegisterPengajarInput, VerificationSubmissionDto } from '@/lib/validations';
 
 const internalApi = axios.create({
   baseURL: '',
@@ -21,6 +20,24 @@ export interface AuthSessionData {
   teacherProfile?: {
     id: string;
     verificationStatus: string;
+  };
+  verificationSubmission?: VerificationSubmissionDto;
+}
+
+export interface CurrentUserResult {
+  user: AuthUser;
+  teacherProfile?: {
+    id: string;
+    verificationStatus: string;
+  };
+  verificationSubmission?: VerificationSubmissionDto;
+}
+
+export function parseCurrentUser(raw: AuthSessionData): CurrentUserResult {
+  return {
+    user: raw.user,
+    teacherProfile: raw.teacherProfile,
+    verificationSubmission: raw.verificationSubmission,
   };
 }
 
@@ -111,9 +128,9 @@ export async function logout(): Promise<void> {
 /* ------------------------------------------------------------------ */
 /* ME                                                                 */
 /* ------------------------------------------------------------------ */
-export async function me(): Promise<AuthSessionData> {
+export async function me(): Promise<CurrentUserResult> {
   const response = await internalApi.get<AuthSessionData>('/api/auth/me');
-  return response.data;
+  return parseCurrentUser(response.data);
 }
 
 /* ------------------------------------------------------------------ */

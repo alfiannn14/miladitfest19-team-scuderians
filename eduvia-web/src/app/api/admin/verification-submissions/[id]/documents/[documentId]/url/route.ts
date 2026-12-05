@@ -5,9 +5,9 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000';
 
 export async function GET(
   req: Request,
-  { params }: { params: Promise<{ submissionId: string; documentId: string }> },
+  { params }: { params: Promise<{ id: string; documentId: string }> },
 ): Promise<Response> {
-  const { submissionId, documentId } = await params;
+  const { id, documentId } = await params;
   const cookieStore = await cookies();
   const accessToken = cookieStore.get('accessToken')?.value;
 
@@ -19,7 +19,7 @@ export async function GET(
   }
 
   const apiRes = await fetch(
-    `${API_URL}/admin/verification-submissions/${submissionId}/documents/${documentId}/url`,
+    `${API_URL}/admin/verification-submissions/${id}/documents/${documentId}/url`,
     {
       method: 'GET',
       headers: {

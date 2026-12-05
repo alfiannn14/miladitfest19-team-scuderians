@@ -138,6 +138,33 @@ export interface AdminSubmissionDetailResponse {
   reviewerId: string | null;
   reviewedAt: string | null;
   verifiedAt: string | null;
+  adminNote: string | null;
+  documents: VerificationDocumentDto[];
+}
+
+/* ------------------------------------------------------------------ */
+/* RESPONSE STATUS VERIFIKASI PENGAJAR (GET /auth/me)                 */
+/* ------------------------------------------------------------------ */
+
+export interface VerificationSubmissionDto {
+  id: string;
+  status: string;
+  submittedAt: string;
+  reviewedAt: string | null;
+  adminNote: string | null;
+  documents: VerificationDocumentDto[];
+}
+
+/* ------------------------------------------------------------------ */
+/* RESPONSE UNGGAH ULANG PENGAJAR (POST /teacher/verification-submissions) */
+/* ------------------------------------------------------------------ */
+
+export interface TeacherSubmissionResponse {
+  id: string;
+  status: string;
+  submittedAt: string;
+  reviewedAt: string | null;
+  adminNote: string | null;
   documents: VerificationDocumentDto[];
 }
 

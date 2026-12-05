@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { VerificationBanner } from "@/components/VerificationBanner";
+import { AccountMenu } from "@/components/AccountMenu";
 
 export default function LandingPage() {
   return (
@@ -16,12 +18,11 @@ export default function LandingPage() {
             <Link href="/chat" className="text-ink hover:text-primary">Chat</Link>
             <Link href="/profile" className="text-ink hover:text-primary">Profil</Link>
           </div>
-          <div className="flex items-center gap-3">
-            <Link href="/login" className="text-sm font-medium text-ink hover:text-primary">Masuk</Link>
-            <Link href="/register" className="px-5 py-2.5 bg-primary text-on-primary rounded-full text-sm font-medium hover:bg-primary-deep transition-colors">Daftar</Link>
-          </div>
+          <AccountMenu />
         </div>
       </nav>
+
+      <VerificationBanner />
 
       {/* Hero Section */}
       <section className="py-20 px-4 max-w-[1280px] mx-auto text-center">

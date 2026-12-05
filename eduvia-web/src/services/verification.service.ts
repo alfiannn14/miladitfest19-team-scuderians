@@ -7,6 +7,7 @@ import type {
   AdminSubmissionDetailResponse,
   ApproveSubmissionRequest,
   RejectSubmissionRequest,
+  TeacherSubmissionResponse,
 } from '@/lib/validations';
 
 const api: AxiosInstance = axios.create({
@@ -14,6 +15,10 @@ const api: AxiosInstance = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+});
+
+const multipartApi: AxiosInstance = axios.create({
+  baseURL: '',
 });
 
 /* ------------------------------------------------------------------ */
@@ -70,6 +75,19 @@ export async function rejectSubmission(
   const response = await api.post<AdminSubmissionDetailResponse>(
     `/api/admin/verification-submissions/${id}/reject`,
     body,
+  );
+  return response.data;
+}
+
+/* ------------------------------------------------------------------ */
+/* UNGGAH ULANG PENGAJUAN VERIFIKASI (PENGAJAR)                       */
+/* ------------------------------------------------------------------ */
+export async function resubmitVerification(
+  formData: FormData,
+): Promise<TeacherSubmissionResponse> {
+  const response = await multipartApi.post<TeacherSubmissionResponse>(
+    `/api/teacher/verification-submissions`,
+    formData,
   );
   return response.data;
 }

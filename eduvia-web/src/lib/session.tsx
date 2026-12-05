@@ -9,11 +9,17 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
-import type { AuthUser } from '@/services/auth.service';
-import { login as loginApi, logout as logoutApi, me as meApi, refresh as refreshApi } from '@/services/auth.service';
+import type { CurrentUserResult } from '@/services/auth.service';
+import {
+  login as loginApi,
+  logout as logoutApi,
+  me as meApi,
+  refresh as refreshApi,
+  parseCurrentUser,
+} from '@/services/auth.service';
 
 interface SessionContextType {
-  user: AuthUser | null;
+  user: CurrentUserResult | null;
   isAuthenticated: boolean;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
@@ -25,14 +31,14 @@ interface SessionContextType {
 const SessionContext = createContext<SessionContextType | null>(null);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(null);
+  const [user, setUser] = useState<CurrentUserResult | null>(null);
   const [loading, setLoading] = useState(true);
   const isRefreshing = useRef(false);
 
   const me = useCallback(async () => {
     try {
       const response = await meApi();
-      setUser(response.user);
+      setUser(response);
     } catch {
       setUser(null);
     } finally {
@@ -55,7 +61,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       const response = await loginApi(email, password);
-      setUser(response.data.user);
+      setUser(parseCurrentUser(response.data));
       setLoading(false);
     },
     [],
