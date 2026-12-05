@@ -181,6 +181,61 @@ describe("AuthService", () => {
       expect(res.teacherProfile).toMatchObject({ id: "tp_1", verificationStatus: "TERVERIFIKASI" });
     });
 
+    it("sertakan verificationSubmission (tanpa fileKey) untuk PENGAJAR yang sudah mengajukan", async () => {
+      const now = new Date("2026-12-05T08:00:00Z");
+      const pengajar = {
+        ...baseUser,
+        role: "PENGAJAR",
+        teacherProfile: {
+          id: "tp_1",
+          verificationStatus: "PERLU_PERBAIKAN",
+          verificationSubmission: {
+            id: "sub_1",
+            status: "PERLU_PERBAIKAN",
+            submittedAt: now,
+            reviewedAt: now,
+            adminNote: "Foto ijazah buram, mohon unggah ulang.",
+            documents: [
+              { id: "d_1", type: "IJAZAH", fileName: "ijazah.pdf", mimeType: "application/pdf", sizeBytes: 12345, fileKey: "key_1" },
+            ],
+          },
+        },
+      };
+      prisma.user.findUnique.mockResolvedValue(pengajar);
+      const res = await service.me(baseUser.id);
+
+      expect(res.verificationSubmission).toMatchObject({
+        id: "sub_1",
+        status: "PERLU_PERBAIKAN",
+        submittedAt: now.toISOString(),
+        reviewedAt: now.toISOString(),
+        adminNote: "Foto ijazah buram, mohon unggah ulang.",
+      });
+      expect(res.verificationSubmission.documents).toHaveLength(1);
+      expect(res.verificationSubmission.documents[0]).toMatchObject({
+        id: "d_1",
+        type: "IJAZAH",
+        fileName: "ijazah.pdf",
+        mimeType: "application/pdf",
+        sizeBytes: 12345,
+      });
+      // Tidak boleh mengirim fileKey / signed URL melalui /auth/me
+      expect(res.verificationSubmission.documents[0].fileKey).toBeUndefined();
+    });
+
+    it("verificationSubmission undefined untuk PENGAJAR yang belum ada submission", async () => {
+      const pengajar = { ...baseUser, role: "PENGAJAR", teacherProfile: { id: "tp_1", verificationStatus: "MENUNGGU_PENINJAUAN", verificationSubmission: null } };
+      prisma.user.findUnique.mockResolvedValue(pengajar);
+      const res = await service.me(baseUser.id);
+      expect(res.verificationSubmission).toBeUndefined();
+    });
+
+    it("verificationSubmission undefined untuk PENCARI", async () => {
+      prisma.user.findUnique.mockResolvedValue(baseUser);
+      const res = await service.me(baseUser.id);
+      expect(res.verificationSubmission).toBeUndefined();
+    });
+
     it("mengembalikan 404 jika user tidak ditemukan", async () => {
       prisma.user.findUnique.mockResolvedValue(null);
       await expect(service.me("unknown")).rejects.toMatchObject({ code: "USER_NOT_FOUND", status: HttpStatus.NOT_FOUND });

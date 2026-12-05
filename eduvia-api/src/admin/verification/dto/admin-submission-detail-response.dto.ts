@@ -16,5 +16,6 @@ export interface AdminSubmissionDetailResponse {
   reviewerId: string | null;
   reviewedAt: string | null;
   verifiedAt: string | null;
+  adminNote: string | null;
   documents: VerificationDocumentDto[];
 }

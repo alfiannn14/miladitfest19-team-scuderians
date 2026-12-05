@@ -2,7 +2,7 @@
 ALTER TYPE "VerificationStatus" ADD VALUE 'PERLU_PERBAIKAN';
 
 -- AlterTable
-ALTER TABLE "VerificationSubmission" ADD COLUMN "reviewerId" TEXT,
+ALTER TABLE "VerificationSubmission" ADD COLUMN "reviewerId" TEXT;
 ALTER TABLE "VerificationSubmission" ADD COLUMN "reviewedAt" TIMESTAMP(3);
 
 -- AddForeignKey

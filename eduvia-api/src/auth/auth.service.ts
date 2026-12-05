@@ -146,7 +146,11 @@ export class AuthService {
   async me(userId: string): Promise<CurrentUserResponse> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      include: { teacherProfile: true },
+      include: {
+        teacherProfile: {
+          include: { verificationSubmission: { include: { documents: true } } },
+        },
+      },
     });
 
     if (!user) {
@@ -174,6 +178,25 @@ export class AuthService {
         id: user.teacherProfile.id,
         verificationStatus: user.teacherProfile.verificationStatus,
       };
+
+      // PENGAJAR: sertakan submission verifikasi terbaru (satu submission per guru)
+      if (user.teacherProfile.verificationSubmission) {
+        const s = user.teacherProfile.verificationSubmission;
+        response.verificationSubmission = {
+          id: s.id,
+          status: s.status,
+          submittedAt: s.submittedAt.toISOString(),
+          reviewedAt: s.reviewedAt?.toISOString() ?? null,
+          adminNote: s.adminNote ?? null,
+          documents: s.documents.map((d: any) => ({
+            id: d.id,
+            type: d.type as 'IJAZAH' | 'SERTIFIKAT',
+            fileName: d.fileName,
+            mimeType: d.mimeType,
+            sizeBytes: d.sizeBytes,
+          })),
+        };
+      }
     }
 
     return response;

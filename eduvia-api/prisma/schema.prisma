@@ -43,6 +43,33 @@ model User {
   teacherProfile    TeacherProfile?
   refreshTokens     RefreshToken[]
   reviewedSubmissions VerificationSubmission[] @relation("Reviewer")
+  bookingsAsSeeker    Booking[]                @relation("Seeker")
+  bookingsAsTeacher   Booking[]                @relation("Teacher")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model Booking {
+  id          String       @id @default(cuid())
+  seekerId    String
+  seeker      User         @relation("Seeker", fields: [seekerId], references: [id], onDelete: Cascade)
+  teacherId   String
+  teacher     User         @relation("Teacher", fields: [teacherId], references: [id], onDelete: Cascade)
+  status      BookingStatus @default(PENDING)
+  subject     String?
+  scheduleAt  DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([seekerId])
+  @@index([teacherId])
+  @@index([status])
+  @@index([createdAt])
 }
 
 model TeacherProfile {
@@ -97,4 +124,16 @@ model RefreshToken {
 
   @@index([userId])
   @@index([tokenHash])
+}
+
+model Subject {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  code      String?  @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([isActive])
 }

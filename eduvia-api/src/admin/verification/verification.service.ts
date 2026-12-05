@@ -80,6 +80,7 @@ export class VerificationService {
       reviewerId: submission.reviewerId ?? null,
       reviewedAt: submission.reviewedAt?.toISOString() ?? null,
       verifiedAt: submission.teacherProfile.verifiedAt?.toISOString() ?? null,
+      adminNote: submission.adminNote ?? null,
       documents: submission.documents.map((d) => ({ id: d.id, type: d.type as "IJAZAH" | "SERTIFIKAT", fileName: d.fileName, mimeType: d.mimeType, sizeBytes: d.sizeBytes })),
     };
   }
@@ -123,7 +124,7 @@ export class VerificationService {
       const now = new Date();
       const updated = await tx.verificationSubmission.update({
         where: { id },
-        data: { status: "PERLU_PERBAIKAN", reviewerId, reviewedAt: now },
+        data: { status: "PERLU_PERBAIKAN", reviewerId, reviewedAt: now, adminNote },
         include: { teacherProfile: { include: { user: true } }, documents: true },
       });
       await tx.teacherProfile.update({ where: { id: submission.teacherProfileId }, data: { verificationStatus: "PERLU_PERBAIKAN", verifiedAt: null } });
@@ -142,6 +143,7 @@ export class VerificationService {
       reviewerId: submission.reviewerId ?? null,
       reviewedAt: submission.reviewedAt?.toISOString() ?? null,
       verifiedAt: submission.teacherProfile.verifiedAt?.toISOString() ?? null,
+      adminNote: submission.adminNote ?? null,
       documents: submission.documents.map((d: any) => ({ id: d.id, type: d.type as "IJAZAH" | "SERTIFIKAT", fileName: d.fileName, mimeType: d.mimeType, sizeBytes: d.sizeBytes })),
     };
   }
