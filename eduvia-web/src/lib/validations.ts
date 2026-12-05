@@ -27,6 +27,13 @@ export const RegisterPengajarSchema = z.object({
 export type RegisterPencariInput = z.infer<typeof RegisterPencariSchema>;
 export type RegisterPengajarInput = z.infer<typeof RegisterPengajarSchema>;
 
+export const LoginSchema = z.object({
+  email: z.string().email('Format email tidak valid'),
+  password: z.string().min(1, 'Password wajib diisi'),
+});
+
+export type LoginInput = z.infer<typeof LoginSchema>;
+
 export const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 export const ALLOWED_FILE_TYPES = ['application/pdf', 'image/jpeg'];
 

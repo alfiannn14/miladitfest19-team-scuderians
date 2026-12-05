@@ -1,28 +1,59 @@
+import { cookies } from 'next/headers';
+
 const ACCESS_TOKEN_KEY = 'accessToken';
 const REFRESH_TOKEN_KEY = 'refreshToken';
 
-export function setTokens(accessToken: string, refreshToken: string): void {
-  if (typeof window === 'undefined') return;
-  localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
-  localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+const isProd = process.env.NODE_ENV === 'production';
+
+export const authCookieOptions = {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: 'lax' as const,
+  path: '/',
+} as const;
+
+export async function getAccessTokenFromCookies(): Promise<string | null> {
+  const cookieStore = await cookies();
+  return cookieStore.get(ACCESS_TOKEN_KEY)?.value ?? null;
 }
 
-export function getAccessToken(): string | null {
-  if (typeof window === 'undefined') return null;
-  return localStorage.getItem(ACCESS_TOKEN_KEY);
+export async function getRefreshTokenFromCookies(): Promise<string | null> {
+  const cookieStore = await cookies();
+  return cookieStore.get(REFRESH_TOKEN_KEY)?.value ?? null;
 }
 
-export function getRefreshToken(): string | null {
-  if (typeof window === 'undefined') return null;
-  return localStorage.getItem(REFRESH_TOKEN_KEY);
+export function setAuthCookies(
+  response: Response,
+  accessToken: string,
+  refreshToken: string,
+): Response {
+  response.headers.append(
+    'Set-Cookie',
+    `${ACCESS_TOKEN_KEY}=${accessToken}; Max-Age=900; Path=/; HttpOnly; SameSite=Lax${
+      isProd ? '; Secure' : ''
+    }`,
+  );
+  response.headers.append(
+    'Set-Cookie',
+    `${REFRESH_TOKEN_KEY}=${refreshToken}; Max-Age=${7 * 24 * 60 * 60}; Path=/; HttpOnly; SameSite=Lax${
+      isProd ? '; Secure' : ''
+    }`,
+  );
+  return response;
 }
 
-export function clearTokens(): void {
-  if (typeof window === 'undefined') return;
-  localStorage.removeItem(ACCESS_TOKEN_KEY);
-  localStorage.removeItem(REFRESH_TOKEN_KEY);
-}
-
-export function isAuthenticated(): boolean {
-  return !!getAccessToken();
+export function clearAuthCookies(response: Response): Response {
+  response.headers.append(
+    'Set-Cookie',
+    `${ACCESS_TOKEN_KEY}=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax${
+      isProd ? '; Secure' : ''
+    }`,
+  );
+  response.headers.append(
+    'Set-Cookie',
+    `${REFRESH_TOKEN_KEY}=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax${
+      isProd ? '; Secure' : ''
+    }`,
+  );
+  return response;
 }
