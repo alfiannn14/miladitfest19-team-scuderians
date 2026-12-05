@@ -30,6 +30,27 @@ enum DocumentType {
   SERTIFIKAT
 }
 
+enum TeacherType {
+  LULUSAN
+  PROFESIONAL
+}
+
+enum Jenjang {
+  SD
+  SMP
+  SMA_SMK
+}
+
+enum Day {
+  SENIN
+  SELASA
+  RABU
+  KAMIS
+  JUMAT
+  SABTU
+  MINGGU
+}
+
 model User {
   id                String   @id @default(cuid())
   name              String
@@ -45,6 +66,7 @@ model User {
   reviewedSubmissions VerificationSubmission[] @relation("Reviewer")
   bookingsAsSeeker    Booking[]                @relation("Seeker")
   bookingsAsTeacher   Booking[]                @relation("Teacher")
+  avatar              String?
 }
 
 enum BookingStatus {
@@ -78,6 +100,11 @@ model TeacherProfile {
   user                 User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   verificationStatus   VerificationStatus @default(MENUNGGU_PENINJAUAN)
   verifiedAt           DateTime?
+  teacherType          TeacherType?
+  phone                String?
+  bio                  String?
+  education            String?
+  experience           String?
   serviceRadiusKm      Int            @default(5)
   hourlyRate           Float?
   baseLatitude         Float?
@@ -86,6 +113,8 @@ model TeacherProfile {
   updatedAt            DateTime     @updatedAt
 
   verificationSubmission VerificationSubmission?
+  subjects             TeacherSubject[]
+  availabilities       Availability[]
 }
 
 model VerificationSubmission {
@@ -126,6 +155,34 @@ model RefreshToken {
   @@index([tokenHash])
 }
 
+model TeacherSubject {
+  id            String   @id @default(cuid())
+  teacherProfileId String
+  teacherProfile TeacherProfile @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
+  subjectId     String
+  subject       Subject  @relation(fields: [subjectId], references: [id])
+  jenjang       Jenjang
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([teacherProfileId, subjectId, jenjang])
+  @@index([teacherProfileId])
+  @@index([subjectId])
+}
+
+model Availability {
+  id              String   @id @default(cuid())
+  teacherProfileId String
+  teacherProfile  TeacherProfile @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
+  day             Day
+  startTime       String
+  endTime         String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([teacherProfileId])
+}
+
 model Subject {
   id        String   @id @default(cuid())
   name      String   @unique
@@ -133,6 +190,7 @@ model Subject {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  teacherSubjects TeacherSubject[]
 
   @@index([name])
   @@index([isActive])

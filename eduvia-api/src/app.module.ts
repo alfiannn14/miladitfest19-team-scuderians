@@ -8,6 +8,7 @@ import { RegisterModule } from './auth/register/register.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { VerificationModule } from './admin/verification/verification.module.js';
 import { BookingModule } from './admin/bookings/booking.module.js';
+import { UsersModule } from './admin/users/users.module.js';
 import { TeacherVerificationModule } from './teacher/verification/verification.module.js';
 
 @Module({
@@ -25,6 +26,7 @@ import { TeacherVerificationModule } from './teacher/verification/verification.m
     AuthModule,
     VerificationModule,
     BookingModule,
+    UsersModule,
     TeacherVerificationModule,
   ],
   controllers: [AppController],
