@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import {
   Injectable,
   Logger,
@@ -11,7 +12,13 @@ import {
   AuthSessionData,
   VerificationSubmissionDto,
 } from './dto/auth-session-response.dto.js';
-import { sign } from 'jsonwebtoken';
+
+const require = createRequire(import.meta.url);
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+const { sign } = jwt;
+const { hash } = bcrypt;
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5.242.880 byte
 
@@ -355,8 +362,7 @@ export class RegisterService {
   /* Helper                                                             */
   /* ------------------------------------------------------------------ */
   private async hashPassword(password: string): Promise<string> {
-    const bcrypt = await import('bcrypt');
-    return bcrypt.hash(password, 10);
+    return hash(password, 10);
   }
 
   private buildResponse(
