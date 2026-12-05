@@ -16,6 +16,7 @@ import {
 const require = createRequire(import.meta.url);
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
+const crypto = require('crypto');
 
 const { sign } = jwt;
 const { hash } = bcrypt;
@@ -140,7 +141,7 @@ export class RegisterService {
       },
     });
 
-    return this.buildResponse(user);
+    return await this.buildResponse(user);
   }
 
   /* ------------------------------------------------------------------ */
@@ -296,7 +297,7 @@ export class RegisterService {
         return { user, teacherProfile, verificationSubmission, documents };
       });
 
-      return this.buildResponse(
+      return await this.buildResponse(
         result.user,
         result.teacherProfile,
         {
@@ -365,7 +366,7 @@ export class RegisterService {
     return hash(password, 10);
   }
 
-  private buildResponse(
+  private async buildResponse(
     user: {
       id: string;
       name: string;
@@ -387,9 +388,16 @@ export class RegisterService {
         sizeBytes: number;
       }>;
     },
-  ): AuthSessionResponse {
+  ): Promise<AuthSessionResponse> {
     const accessToken = this.signAccessToken(user.id, user.role);
     const refreshToken = this.signRefreshToken(user.id);
+
+    const tokenHash = this.hashRefreshToken(refreshToken);
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+    await this.prisma.refreshToken.create({
+      data: { userId: user.id, tokenHash, expiresAt },
+    });
 
     const data: AuthSessionData = {
       user: {
@@ -417,6 +425,10 @@ export class RegisterService {
     }
 
     return { data };
+  }
+
+  private hashRefreshToken(token: string): string {
+    return crypto.createHash('sha256').update(token).digest('hex');
   }
 
   private signAccessToken(userId: string, role: string): string {

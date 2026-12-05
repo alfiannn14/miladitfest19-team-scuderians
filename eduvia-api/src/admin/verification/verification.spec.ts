@@ -1,8 +1,8 @@
 import { Test } from "@nestjs/testing";
 import { HttpStatus } from "@nestjs/common";
 import { VerificationService } from "./verification.service.js";
-import { VerificationError } from "./verification.exception.js";
 import { PrismaService } from "../../prisma.service.js";
+import { UploadthingService } from "../../auth/register/uploadthing/uploadthing.service.js";
 
 function makePrisma(overrides: any = {}) {
   const now = new Date("2026-12-05T00:00:00Z");
@@ -54,8 +54,16 @@ describe("VerificationService", () => {
     const { prisma: p, submission: s } = makePrisma();
     prisma = p;
     submission = s;
+    const uploadthing = {
+      getSignedUrl: vi.fn(async (key: string) => ({ url: `https://ut.example.com/s/${key}`, expiresIn: 900 })),
+      deleteFiles: vi.fn(),
+    };
     const module = await Test.createTestingModule({
-      providers: [VerificationService, { provide: PrismaService, useValue: p }],
+      providers: [
+        VerificationService,
+        { provide: PrismaService, useValue: p },
+        { provide: UploadthingService, useValue: uploadthing },
+      ],
     }).compile();
     service = module.get(VerificationService);
   });

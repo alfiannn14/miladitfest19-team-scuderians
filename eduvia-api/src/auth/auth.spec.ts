@@ -7,10 +7,10 @@ import { PrismaService } from "../prisma.service.js";
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-function makePrisma(overrides = {}) {
+function makePrisma(overrides: { prisma?: Record<string, any> } = {}) {
   const prisma = {
     user: { findUnique: vi.fn(), create: vi.fn() },
-    refreshToken: { findUnique: vi.fn(), create: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
+    refreshToken: { findUnique: vi.fn(), create: vi.fn(), update: vi.fn(), updateMany: vi.fn(), delete: vi.fn() },
     ...overrides.prisma,
   };
   return { prisma };
@@ -110,7 +110,7 @@ describe("AuthService", () => {
       const existingToken = { id: "rt_old", userId: baseUser.id, tokenHash: "hashed_token", expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), revoked: false };
       prisma.refreshToken.findUnique.mockResolvedValue(existingToken);
       prisma.user.findUnique.mockResolvedValue(baseUser);
-      prisma.refreshToken.update.mockResolvedValue(existingToken);
+      prisma.refreshToken.delete.mockResolvedValue(existingToken);
       prisma.refreshToken.create.mockResolvedValue({ id: "rt_new" });
 
       const res = await service.refresh("some_refresh_token");
@@ -118,7 +118,7 @@ describe("AuthService", () => {
       expect(res.accessToken).toBe("fake_access_token");
       expect(res.refreshToken).toBeDefined();
       expect(res.expiresIn).toBe(900);
-      expect(prisma.refreshToken.update).toHaveBeenCalledWith({ where: { id: "rt_old" }, data: { revoked: true } });
+      expect(prisma.refreshToken.delete).toHaveBeenCalledWith({ where: { id: "rt_old" } });
       expect(prisma.refreshToken.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ userId: baseUser.id }) }));
     });
 

@@ -6,6 +6,7 @@ import { AppService } from './app.service.js';
 import { PrismaService } from './prisma.service.js';
 import { RegisterModule } from './auth/register/register.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { VerificationModule } from './admin/verification/verification.module.js';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { AuthModule } from './auth/auth.module.js';
     ]),
     RegisterModule,
     AuthModule,
+    VerificationModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],

@@ -1,5 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { UTApi, UTFile } from 'uploadthing/server';
+import type { GetSignedURLOptions } from 'uploadthing/types';
+
+const SIGNED_URL_EXPIRY_SECONDS = 900; // 15 menit
 
 @Injectable()
 export class UploadthingService {
@@ -27,6 +30,23 @@ export class UploadthingService {
       url: uploaded.url,
       name: uploaded.name,
       size: uploaded.size,
+    };
+  }
+
+  /**
+   * Menghasilkan signed URL (temporary URL) untuk file yang disimpan secara privat.
+   * URL berlaku selama SIGNED_URL_EXPIRY_SECONDS (default 15 menit).
+   */
+  async getSignedUrl(
+    fileKey: string,
+    expiresIn: number = SIGNED_URL_EXPIRY_SECONDS,
+  ): Promise<{ url: string; expiresIn: number }> {
+    const result = await this.utapi.getSignedURL(fileKey, {
+      expiresIn,
+    } as GetSignedURLOptions);
+    return {
+      url: result.url,
+      expiresIn,
     };
   }
 

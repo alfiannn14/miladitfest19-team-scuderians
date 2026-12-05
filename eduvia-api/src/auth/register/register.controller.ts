@@ -9,10 +9,12 @@ import {
   HttpCode,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
+import { Throttle } from '@nestjs/throttler';
 import { memoryStorage } from 'multer';
 import type { Request } from 'express';
 import { RegisterService } from './register.service.js';
 import { RegisterError } from './register.exception.js';
+import type { RegisterRequestDto } from './dto/register-request.dto.js';
 
 interface ParsedFiles {
   ijazah: Array<{
@@ -36,6 +38,7 @@ export class RegisterController {
   constructor(private readonly registerService: RegisterService) {}
 
   @Post('register')
+  @Throttle({ default: { limit: 3, ttl: 60 } })
   @UseInterceptors(
     FileFieldsInterceptor(
       [
@@ -47,7 +50,7 @@ export class RegisterController {
   )
   @HttpCode(201)
   async register(
-    @Body() body: Record<string, any>,
+    @Body() body: RegisterRequestDto,
     @UploadedFiles() files: any,
     @Req() req: Request,
   ) {

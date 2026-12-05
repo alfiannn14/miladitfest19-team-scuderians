@@ -12,6 +12,7 @@ import { CurrentUserResponse } from './dto/current-user-response.dto.js';
 const require = createRequire(import.meta.url);
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 
 const ACCESS_TTL_SECONDS = 900; // 15 menit
 const REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari
@@ -66,7 +67,7 @@ export class AuthService {
   /* REFRESH (rotation + reuse detection)                               */
   /* ------------------------------------------------------------------ */
   async refresh(refreshToken: string): Promise<TokenPairResponse> {
-    const tokenHash = await this.hashPassword(refreshToken);
+    const tokenHash = this.hashRefreshToken(refreshToken);
 
     const existing = await this.prisma.refreshToken.findUnique({
       where: { tokenHash },
@@ -111,10 +112,9 @@ export class AuthService {
       );
     }
 
-    // Rotasi: tandai token lama sebagai dicabut, terbitkan pasangan baru
-    await this.prisma.refreshToken.update({
+    // Rotasi: hapus token lama, terbitkan pasangan baru
+    await this.prisma.refreshToken.delete({
       where: { id: existing.id },
-      data: { revoked: true },
     });
 
     return this.createTokenPair(user);
@@ -124,7 +124,7 @@ export class AuthService {
   /* LOGOUT (idempotent: selalu 204)                                    */
   /* ------------------------------------------------------------------ */
   async logout(refreshToken: string): Promise<void> {
-    const tokenHash = await this.hashPassword(refreshToken);
+    const tokenHash = this.hashRefreshToken(refreshToken);
 
     const existing = await this.prisma.refreshToken.findUnique({
       where: { tokenHash },
@@ -234,7 +234,7 @@ export class AuthService {
     const accessToken = this.signAccessToken(user.id, user.role);
     const refreshToken = this.signRefreshToken(user.id);
 
-    const tokenHash = await this.hashPassword(refreshToken);
+    const tokenHash = this.hashRefreshToken(refreshToken);
     const expiresAt = new Date(Date.now() + REFRESH_TTL_MS);
 
     await this.prisma.refreshToken.create({
@@ -256,6 +256,10 @@ export class AuthService {
 
   private async hashPassword(password: string): Promise<string> {
     return bcrypt.hash(password, 10);
+  }
+
+  private hashRefreshToken(token: string): string {
+    return crypto.createHash('sha256').update(token).digest('hex');
   }
 
   private async comparePassword(plain: string, hash: string): Promise<boolean> {

@@ -21,6 +21,7 @@ function makePrisma(overrides: Record<string, any> = {}) {
     teacherProfile: { create: vi.fn() },
     verificationSubmission: { create: vi.fn() },
     verificationDocument: { createManyAndReturn: vi.fn() },
+    refreshToken: { create: vi.fn() },
     $transaction: vi.fn(async (_fn: Function) => _fn(_tx)),
     ...overrides.prisma,
   };

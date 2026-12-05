@@ -66,6 +66,7 @@ model VerificationSubmission {
   teacherProfileId      String          @unique
   teacherProfile        TeacherProfile  @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
   status                VerificationStatus @default(MENUNGGU_PENINJAUAN)
+  adminNote             String?
   submittedAt           DateTime        @default(now())
   reviewerId            String?
   reviewer              User?           @relation("Reviewer", fields: [reviewerId], references: [id])

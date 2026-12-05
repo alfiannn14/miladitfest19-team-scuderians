@@ -11,6 +11,7 @@ import {
 import { Throttle } from '@nestjs/throttler';
 import type { AuthenticatedRequest } from '../../auth/auth.guard.js';
 import { Req } from '@nestjs/common';
+import { AuthGuard } from '../../auth/auth.guard.js';
 import { AdminGuard } from './admin.guard.js';
 import { VerificationService } from './verification.service.js';
 import type {
@@ -20,10 +21,14 @@ import type {
 } from './dto/index.js';
 import type { ApproveSubmissionRequest } from './dto/index.js';
 import type { RejectSubmissionRequest } from './dto/index.js';
-import { VerificationError } from './verification.exception.js';
+
+interface SignedUrlResponse {
+  url: string;
+  expiresIn: number;
+}
 
 @Controller('admin/verification-submissions')
-@UseGuards(AdminGuard)
+@UseGuards(AuthGuard, AdminGuard)
 export class VerificationController {
   constructor(private readonly verificationService: VerificationService) {}
 
@@ -41,6 +46,15 @@ export class VerificationController {
     @Param('id') id: string,
   ): Promise<AdminSubmissionDetailResponse> {
     return this.verificationService.getSubmissionForReview(id);
+  }
+
+  @Get(':submissionId/documents/:documentId/url')
+  @Throttle({ default: { limit: 30, ttl: 60 } })
+  async getDocumentSignedUrl(
+    @Param('submissionId') submissionId: string,
+    @Param('documentId') documentId: string,
+  ): Promise<SignedUrlResponse> {
+    return this.verificationService.getDocumentSignedUrl(submissionId, documentId);
   }
 
   @Post(':id/approve')

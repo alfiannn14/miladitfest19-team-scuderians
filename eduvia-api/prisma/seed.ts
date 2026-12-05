@@ -1,3 +1,4 @@
+import "dotenv/config";
 import bcrypt from 'bcrypt';
 
 const { PrismaClient } = await import('../src/generated/prisma/client.js');

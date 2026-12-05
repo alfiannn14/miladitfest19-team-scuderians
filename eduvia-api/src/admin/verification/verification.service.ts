@@ -16,6 +16,12 @@ import type {
   RejectSubmissionRequest,
 } from "./dto/index.js";
 import { HttpStatus } from "@nestjs/common";
+import { UploadthingService } from "../../auth/register/uploadthing/uploadthing.service.js";
+
+interface SignedUrlResponse {
+  url: string;
+  expiresIn: number;
+}
 
 const DEFAULT_LIMIT = 10;
 const DEFAULT_PAGE = 1;
@@ -24,7 +30,10 @@ const DEFAULT_PAGE = 1;
 export class VerificationService {
   private readonly logger = new Logger(VerificationService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly uploadthing: UploadthingService,
+  ) {}
 
   async listSubmissions(query: ListVerificationQueueQuery): Promise<AdminSubmissionListResponse> {
     const { status = "MENUNGGU_PENINJAUAN", sort = "submittedAt:asc", page = String(DEFAULT_PAGE), limit = String(DEFAULT_LIMIT) } = query;
@@ -114,7 +123,7 @@ export class VerificationService {
       const now = new Date();
       const updated = await tx.verificationSubmission.update({
         where: { id },
-        data: { status: "PERLU_PERBAIKAN" },
+        data: { status: "PERLU_PERBAIKAN", reviewerId, reviewedAt: now },
         include: { teacherProfile: { include: { user: true } }, documents: true },
       });
       await tx.teacherProfile.update({ where: { id: submission.teacherProfileId }, data: { verificationStatus: "PERLU_PERBAIKAN", verifiedAt: null } });
@@ -135,5 +144,21 @@ export class VerificationService {
       verifiedAt: submission.teacherProfile.verifiedAt?.toISOString() ?? null,
       documents: submission.documents.map((d: any) => ({ id: d.id, type: d.type as "IJAZAH" | "SERTIFIKAT", fileName: d.fileName, mimeType: d.mimeType, sizeBytes: d.sizeBytes })),
     };
+  }
+
+  async getDocumentSignedUrl(submissionId: string, documentId: string): Promise<SignedUrlResponse> {
+    const document = await this.prisma.verificationDocument.findUnique({
+      where: { id: documentId },
+    });
+    if (!document || document.submissionId !== submissionId) {
+      throw new NotFoundException({
+        statusCode: 404,
+        code: "NOT_FOUND",
+        message: "Dokumen tidak ditemukan",
+      });
+    }
+
+    const signedUrl = await this.uploadthing.getSignedUrl(document.fileKey);
+    return signedUrl;
   }
 }
