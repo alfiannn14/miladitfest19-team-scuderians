@@ -1,0 +1,101 @@
+/* ==========================================================================
+   EduVia — Skeleton Loading
+   Digunakan di seluruh aplikasi saat data sedang dimuat.
+   Mengikuti bentuk komponen sebenarnya (kartu, avatar, teks, dll).
+   ========================================================================== */
+
+@layer base {
+  :root {
+    --skeleton-base-color: var(--color-surface-soft);   /* #F1F4F7 */
+    --skeleton-highlight-color: var(--color-primary-soft); /* #EAF3FF */
+    --skeleton-border-color: var(--color-hairline-soft);   /* #DEE3E9 */
+    --skeleton-speed: var(--motion-duration-skeleton);
+  }
+}
+
+/* Base skeleton — kotak placeholder dengan shimmer */
+.skeleton {
+  display: block;
+  background-color: var(--skeleton-base-color);
+  border: 1px solid var(--skeleton-border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  color: transparent; /* sembunyikan teks jika ada */
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base-color) 0%,
+    var(--skeleton-highlight-color) 40%,
+    var(--skeleton-base-color) 80%
+  );
+  background-size: 200% 100%;
+  animation: motion-shimmer var(--skeleton-speed) var(--motion-ease-shimmer)
+    infinite;
+}
+
+/* Variasi bentuk */
+.skeleton-text {
+  height: 0.875rem; /* ~14px body-sm */
+  border-radius: var(--radius-xs);
+  width: 100%;
+}
+
+.skeleton-text-sm {
+  height: 0.75rem; /* ~12px caption */
+  border-radius: var(--radius-xs);
+  width: 100%;
+}
+
+.skeleton-circle {
+  border-radius: var(--radius-circle);
+  width: 2.5rem;   /* 40px avatar default */
+  height: 2.5rem;
+}
+
+.skeleton-circle-sm {
+  border-radius: var(--radius-circle);
+  width: 2rem;     /* 32px */
+  height: 2rem;
+}
+
+.skeleton-rect {
+  border-radius: var(--radius-card);
+  width: 100%;
+  height: 100%;
+}
+
+.skeleton-pill {
+  border-radius: var(--radius-pill);
+  width: 100%;
+  height: 100%;
+}
+
+.skeleton-round {
+  border-radius: var(--radius-sm);
+  width: 100%;
+  height: 100%;
+}
+
+/* Tinggi umum untuk baris teks skeleton */
+.skeleton-line {
+  margin-bottom: 0.5rem; /* 8px ritme utama */
+}
+.skeleton-line:last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}

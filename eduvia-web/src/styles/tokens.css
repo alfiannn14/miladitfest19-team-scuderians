@@ -1,0 +1,231 @@
+/* ==========================================================================
+   EduVia — Design System Tokens
+   Sumber: DESIGN.md (Bagian 3–6, 14)
+   Semua token didefinisikan sebagai CSS custom properties dan
+   diekpos ke dalam @theme Tailwind v4 agar bisa dipakai langsung
+   sebagai kelas utilitas (bg-primary, text-ink-deep, radius-card, dll).
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* ----------------------------------------------------------------
+       Brand & action (Bagian 3.1)
+       ---------------------------------------------------------------- */
+    --color-primary: #0064E0;
+    --color-primary-deep: #0457CB;
+    --color-primary-soft: #EAF3FF;
+    --color-on-primary: #FFFFFF;
+    --color-ink-button: #000000;
+    --color-fb-blue: #1876F2;
+
+    /* ----------------------------------------------------------------
+       Surface (Bagian 3.2)
+       ---------------------------------------------------------------- */
+    --color-canvas: #FFFFFF;
+    --color-surface-soft: #F1F4F7;
+    --color-surface-blue: #F4F8FF;
+    --color-hairline: #CED0D4;
+    --color-hairline-soft: #DEE3E9;
+
+    /* ----------------------------------------------------------------
+       Text (Bagian 3.3)
+       ---------------------------------------------------------------- */
+    --color-ink-deep: #0A1317;
+    --color-ink: #1C1E21;
+    --color-charcoal: #444950;
+    --color-slate: #4B4C4F;
+    --color-steel: #5D6C7B;
+    --color-stone: #8595A4;
+    --color-disabled-text: #BCC0C4;
+
+    /* ----------------------------------------------------------------
+       Semantic (Bagian 3.4)
+       ---------------------------------------------------------------- */
+    --color-success: #31A24C;
+    --color-success-bg: #EAF7ED;
+    --color-attention: #F2A918;
+    --color-warning: #F7B928;
+    --color-warning-bg: #FFF5D6;
+    --color-critical: #E41E3F;
+    --color-critical-strong: #F0284A;
+
+    /* ----------------------------------------------------------------
+       Typography — Font family (Bagian 4.1)
+       ---------------------------------------------------------------- */
+    --font-sans: "Optimistic VF", Montserrat, Helvetica, Arial, "Noto Sans",
+      sans-serif;
+
+    /* ----------------------------------------------------------------
+       Typography — Ukuran, berat, line-height (Bagian 4.1)
+       Nilai disimpan sebagai variable agar bisa direferensikan di CSS
+       dan komponen. Kelas utilitas Tailwind ditambahkan di motion/utilities.
+       ---------------------------------------------------------------- */
+    --text-hero-display-size: 64px;
+    --text-hero-display-weight: 500;
+    --text-hero-display-lh: 1.16;
+
+    --text-display-lg-size: 48px;
+    --text-display-lg-weight: 500;
+    --text-display-lg-lh: 1.17;
+
+    --text-heading-lg-size: 36px;
+    --text-heading-lg-weight: 500;
+    --text-heading-lg-lh: 1.28;
+
+    --text-heading-md-size: 28px;
+    --text-heading-md-weight: 300;
+    --text-heading-md-lh: 1.21;
+
+    --text-heading-sm-size: 24px;
+    --text-heading-sm-weight: 500;
+    --text-heading-sm-lh: 1.25;
+
+    --text-subtitle-lg-size: 18px;
+    --text-subtitle-lg-weight: 700;
+    --text-subtitle-lg-lh: 1.44;
+
+    --text-subtitle-md-size: 18px;
+    --text-subtitle-md-weight: 400;
+    --text-subtitle-md-lh: 1.44;
+
+    --text-body-md-bold-size: 16px;
+    --text-body-md-bold-weight: 700;
+    --text-body-md-bold-lh: 1.50;
+
+    --text-body-md-size: 16px;
+    --text-body-md-weight: 400;
+    --text-body-md-lh: 1.50;
+
+    --text-body-sm-bold-size: 14px;
+    --text-body-sm-bold-weight: 700;
+    --text-body-sm-bold-lh: 1.43;
+
+    --text-body-sm-size: 14px;
+    --text-body-sm-weight: 400;
+    --text-body-sm-lh: 1.43;
+
+    --text-caption-bold-size: 12px;
+    --text-caption-bold-weight: 700;
+    --text-caption-bold-lh: 1.33;
+
+    --text-caption-size: 12px;
+    --text-caption-weight: 400;
+    --text-caption-lh: 1.33;
+
+    --text-button-md-size: 14px;
+    --text-button-md-weight: 700;
+    --text-button-md-lh: 1.43;
+
+    --text-link-md-size: 16px;
+    --text-link-md-weight: 700;
+    --text-link-md-lh: 1.50;
+
+    /* ----------------------------------------------------------------
+       Spacing & Layout (Bagian 5.1)
+       Kelipatan 4px. 8px dan 16px ritme utama.
+       ---------------------------------------------------------------- */
+    --space-xxs: 4px;
+    --space-xs: 8px;
+    --space-sm: 10px;
+    --space-md: 12px;
+    --space-base: 16px;
+    --space-lg: 20px;
+    --space-xl: 24px;
+    --space-xxl: 32px;
+    --space-xxxl: 40px;
+    --space-section-sm: 48px;
+    --space-section: 64px;
+    --space-section-lg: 80px;
+    --space-hero: 120px;
+
+    /* ----------------------------------------------------------------
+       Radius & Elevation (Bagian 6)
+       ---------------------------------------------------------------- */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 16px;
+    --radius-xxl: 24px;
+    --radius-xxxl: 32px;
+    --radius-feature: 40px;
+    --radius-full: 100px;
+    --radius-circle: 9999px;
+
+    /* Alias nama komponen untuk kemudahan pemakaian */
+    --radius-input: 8px;
+    --radius-card: 16px;
+    --radius-panel: 24px;
+    --radius-pill: 100px;
+
+    /* ----------------------------------------------------------------
+       Elevation (Bagian 6.2) — shadow levels
+       ---------------------------------------------------------------- */
+    --elevation-0: none;
+    --elevation-1: 0 1px 2px rgba(20, 22, 26, 0.08);
+    --elevation-2: 0 1px 4px rgba(20, 22, 26, 0.16);
+    --elevation-3: 0 4px 12px rgba(20, 22, 26, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Jika diperlukan di masa depan, surface/teks dapat disesuaikan.
+         Saat ini EduVia menggunakan kanvas putih dominan. */
+    }
+  }
+}
+
+/* ==========================================================================
+   Tailwind v4 @theme — ekspos semua token sebagai utilitas Tailwind
+   ========================================================================== */
+@theme {
+  /* Warna */
+  --color-primary: var(--color-primary);
+  --color-primary-deep: var(--color-primary-deep);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-on-primary: var(--color-on-primary);
+  --color-ink-button: var(--color-ink-button);
+  --color-fb-blue: var(--color-fb-blue);
+
+  --color-canvas: var(--color-canvas);
+  --color-surface-soft: var(--color-surface-soft);
+  --color-surface-blue: var(--color-surface-blue);
+  --color-hairline: var(--color-hairline);
+  --color-hairline-soft: var(--color-hairline-soft);
+
+  --color-ink-deep: var(--color-ink-deep);
+  --color-ink: var(--color-ink);
+  --color-charcoal: var(--color-charcoal);
+  --color-slate: var(--color-slate);
+  --color-steel: var(--color-steel);
+  --color-stone: var(--color-stone);
+  --color-disabled-text: var(--color-disabled-text);
+
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-attention: var(--color-attention);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-critical: var(--color-critical);
+  --color-critical-strong: var(--color-critical-strong);
+
+  /* Radius */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-xxl: var(--radius-xxl);
+  --radius-xxxl: var(--radius-xxxl);
+  --radius-feature: var(--radius-feature);
+  --radius-full: var(--radius-full);
+  --radius-circle: var(--radius-circle);
+
+  --radius-input: var(--radius-input);
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+  --radius-pill: var(--radius-pill);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+}
