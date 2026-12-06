@@ -100,6 +100,7 @@ export async function registerPengajar(
   const response = await internalApi.post<AuthResponse>(
     '/api/auth/register',
     formData,
+    { headers: { 'Content-Type': 'multipart/form-data' } },
   );
   return response.data;
 }
@@ -129,8 +130,38 @@ export async function logout(): Promise<void> {
 /* ME                                                                 */
 /* ------------------------------------------------------------------ */
 export async function me(): Promise<CurrentUserResult> {
+  // Di server (Server Component/layout) URL relatif tidak bisa dipakai axios,
+  // jadi panggil backend langsung memakai access token dari cookie.
+  if (typeof window === 'undefined') {
+    return meOnServer();
+  }
+
   const response = await internalApi.get<AuthSessionData>('/api/auth/me');
   return parseCurrentUser(response.data);
+}
+
+async function meOnServer(): Promise<CurrentUserResult> {
+  const { cookies } = await import('next/headers');
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get('accessToken')?.value;
+
+  if (!accessToken) {
+    throw new Error('UNAUTHENTICATED');
+  }
+
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+  const response = await fetch(`${apiUrl}/auth/me`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    throw new Error('UNAUTHENTICATED');
+  }
+
+  const data = (await response.json()) as AuthSessionData;
+  return parseCurrentUser(data);
 }
 
 /* ------------------------------------------------------------------ */

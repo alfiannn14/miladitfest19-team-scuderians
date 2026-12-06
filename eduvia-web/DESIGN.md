@@ -1,7 +1,7 @@
 ---
 version: 1.0
 name: EduVia Design System
-description: Design system untuk platform web pencarian, pemesanan, dan pengelolaan tutor privat/bimbingan belajar anak. Mengadaptasi karakter visual Meta-inspired dari DESIGN-meta.md dengan alur layanan on-demand seperti Gojek, Grab, dan Maxim.
+description: Design system untuk platform web pencarian, pemesanan, dan pengelolaan tutor privat/bimbingan belajar anak. Mengadaptasi karakter visual premium modern SaaS/EdTech (Linear, Stripe, Notion) dengan alur layanan on-demand seperti Gojek, Grab, dan Maxim.
 product: EduVia
 platform: Web application
 ---
@@ -17,7 +17,7 @@ Desain menggabungkan:
 - **Kepercayaan dan profesionalitas** untuk meyakinkan orang tua dalam memilih tutor.
 - **Keramahan dan aksesibilitas** agar mudah dipahami oleh keluarga dan tetap terasa menyenangkan bagi anak.
 - **Kecepatan alur pemesanan** seperti aplikasi transportasi/layanan on-demand.
-- **Visual Meta-inspired**: kanvas putih, tipografi bersih, ruang kosong luas, kartu membulat, dan aksen biru kobalt.
+- **Visual premium modern**: kanvas abu sangat muda, tipografi bersih, ruang kosong luas, kartu membulat, dan aksen biru.
 
 ### Prinsip utama
 
@@ -36,10 +36,10 @@ Desain menggabungkan:
 
 ### Gaya visual
 
-- Kanvas dominan putih dengan permukaan abu-abu sangat muda.
-- Biru kobalt sebagai warna aksi utama dan identitas layanan.
-- Teks utama berwarna ink/deep charcoal.
-- Kartu menggunakan radius 16–32px.
+- Kanvas dominan abu sangat muda dengan permukaan putih.
+- Biru sebagai warna aksi utama dan identitas layanan.
+- Teks utama berwarna navy/ink.
+- Kartu menggunakan radius 14–20px.
 - Tombol utama berbentuk pill.
 - Ikon menggunakan gaya outline sederhana dan konsisten.
 - Foto tutor menggunakan crop rapi, pencahayaan natural, dan latar yang tidak ramai.
@@ -51,54 +51,59 @@ Desain menggabungkan:
 
 | Token          | Hex       | Penggunaan                                     |
 | -------------- | --------- | ---------------------------------------------- |
-| `primary`      | `#0064E0` | CTA pemesanan, aksi utama, tautan aktif        |
-| `primary-deep` | `#0457CB` | Hover/pressed state, aksen biru gelap          |
-| `primary-soft` | `#EAF3FF` | Latar informasi dan selected surface           |
+| `primary`      | `#2563EB` | CTA pemesanan, aksi utama, tautan aktif        |
+| `primary-deep` | `#1D4ED8` | Hover/pressed state, aksen biru gelap          |
+| `primary-soft` | `#EFF6FF` | Latar informasi dan selected surface           |
 | `on-primary`   | `#FFFFFF` | Teks dan ikon di atas tombol biru              |
-| `ink-button`   | `#000000` | CTA sekunder bergaya marketing bila diperlukan |
-| `fb-blue`      | `#1876F2` | Fokus input dan kontrol terpilih               |
+| `accent`       | `#06B6D4` | Aksen sekunder, sorotan, grafik                |
+| `accent-soft`  | `#CFFAFE` | Latar aksen ringan                             |
+| `ink-button`   | `#0F172A` | CTA sekunder bergaya marketing bila diperlukan |
 
 ### Surface
 
 | Token           | Hex       | Penggunaan                                 |
 | --------------- | --------- | ------------------------------------------ |
-| `canvas`        | `#FFFFFF` | Latar utama halaman                        |
-| `surface-soft`  | `#F1F4F7` | Search field, panel filter, kartu sekunder |
-| `surface-blue`  | `#F4F8FF` | Panel edukasi dan sorotan ringan           |
-| `hairline`      | `#CED0D4` | Border input dan divider                   |
-| `hairline-soft` | `#DEE3E9` | Border kartu dan pemisah halus             |
+| `background`    | `#F8FAFC` | Latar utama halaman                        |
+| `canvas`        | `#F8FAFC` | Alias latar utama                          |
+| `surface`       | `#FFFFFF` | Permukaan kartu dan panel                  |
+| `surface-soft`  | `#F1F5F9` | Search field, panel filter, kartu sekunder |
+| `surface-blue`  | `#EFF6FF` | Panel edukasi dan sorotan ringan           |
+| `hairline`      | `#E2E8F0` | Border input dan divider                   |
+| `hairline-soft` | `#EEF2F7` | Border kartu dan pemisah halus             |
 
 ### Text
 
 | Token           | Hex       | Penggunaan                    |
 | --------------- | --------- | ----------------------------- |
-| `ink-deep`      | `#0A1317` | Heading dan teks utama        |
-| `ink`           | `#1C1E21` | Body text                     |
-| `charcoal`      | `#444950` | Teks sekunder                 |
-| `slate`         | `#4B4C4F` | Label dan deskripsi           |
-| `steel`         | `#5D6C7B` | Caption dan helper text       |
-| `stone`         | `#8595A4` | Placeholder dan teks nonaktif |
-| `disabled-text` | `#BCC0C4` | Teks disabled                 |
+| `ink-deep`      | `#0F172A` | Heading dan teks utama        |
+| `ink`           | `#0F172A` | Body text                     |
+| `charcoal`      | `#334155` | Teks sekunder                 |
+| `slate`         | `#475569` | Label dan deskripsi           |
+| `steel`         | `#64748B` | Caption dan helper text       |
+| `ink-soft`      | `#64748B` | Alias teks sekunder           |
+| `stone`         | `#94A3B8` | Placeholder dan teks nonaktif |
+| `disabled-text` | `#CBD5E1` | Teks disabled                 |
 
 ### Semantic
 
 | Token             | Hex       | Penggunaan                                         |
 | ----------------- | --------- | -------------------------------------------------- |
-| `success`         | `#31A24C` | Tutor terverifikasi, pembayaran berhasil, tersedia |
-| `success-bg`      | `#EAF7ED` | Latar status berhasil                              |
-| `attention`       | `#F2A918` | Perlu perhatian, jadwal hampir penuh               |
-| `warning`         | `#F7B928` | Promo dan pengingat                                |
-| `warning-bg`      | `#FFF5D6` | Latar peringatan                                   |
-| `critical`        | `#E41E3F` | Gagal, dibatalkan, error                           |
-| `critical-strong` | `#F0284A` | Border error dan pesan validasi                    |
+| `success`         | `#16A34A` | Tutor terverifikasi, pembayaran berhasil, tersedia |
+| `success-bg`      | `#DCFCE7` | Latar status berhasil                              |
+| `attention`       | `#D97706` | Perlu perhatian, jadwal hampir penuh               |
+| `warning`         | `#F59E0B` | Promo dan pengingat                                |
+| `warning-bg`      | `#FEF3C7` | Latar peringatan                                   |
+| `critical`        | `#DC2626` | Gagal, dibatalkan, error                           |
+| `critical-strong` | `#DC2626` | Border error dan pesan validasi                    |
+| `critical-bg`     | `#FEE2E2` | Latar error                                        |
 
-**Aturan warna:** biru kobalt digunakan secara terarah untuk tindakan utama, bukan sebagai warna latar semua komponen. Warna status hanya digunakan untuk menyampaikan makna status yang jelas.
+**Aturan warna:** biru digunakan secara terarah untuk tindakan utama, bukan sebagai warna latar semua komponen. Warna status hanya digunakan untuk menyampaikan makna status yang jelas.
 
 ## 4. Typography
 
 ### Font family
 
-Gunakan **Optimistic VF** jika tersedia. Fallback: `Montserrat`, `Helvetica`, `Arial`, `Noto Sans`, sans-serif.
+Gunakan **Inter** (dimuat via `next/font/google`). Fallback: `Optimistic VF`, `Montserrat`, `Helvetica`, `Arial`, `Noto Sans`, sans-serif.
 
 | Token          | Size | Weight | Line height | Penggunaan                |
 | -------------- | ---: | -----: | ----------: | ------------------------- |
@@ -630,35 +635,41 @@ Contoh microcopy:
 ```css
 :root {
   /* Brand */
-  --color-primary: #0064e0;
-  --color-primary-deep: #0457cb;
-  --color-primary-soft: #eaf3ff;
+  --color-primary: #2563eb;
+  --color-primary-deep: #1d4ed8;
+  --color-primary-soft: #eff6ff;
   --color-on-primary: #ffffff;
+  --color-accent: #06b6d4;
+  --color-accent-soft: #cffafe;
 
   /* Surface */
-  --color-canvas: #ffffff;
-  --color-surface-soft: #f1f4f7;
-  --color-hairline: #ced0d4;
-  --color-hairline-soft: #dee3e9;
+  --color-background: #f8fafc;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f1f5f9;
+  --color-hairline: #e2e8f0;
+  --color-hairline-soft: #eef2f7;
 
   /* Text */
-  --color-ink-deep: #0a1317;
-  --color-ink: #1c1e21;
-  --color-charcoal: #444950;
-  --color-steel: #5d6c7b;
-  --color-stone: #8595a4;
+  --color-ink-deep: #0f172a;
+  --color-ink: #0f172a;
+  --color-charcoal: #334155;
+  --color-steel: #64748b;
+  --color-stone: #94a3b8;
 
   /* Semantic */
-  --color-success: #31a24c;
-  --color-attention: #f2a918;
-  --color-warning: #f7b928;
-  --color-critical: #e41e3f;
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+  --color-attention: #d97706;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fef3c7;
+  --color-critical: #dc2626;
+  --color-critical-bg: #fee2e2;
 
   /* Radius */
-  --radius-input: 8px;
-  --radius-card: 16px;
-  --radius-panel: 24px;
-  --radius-feature: 32px;
+  --radius-input: 10px;
+  --radius-card: 14px;
+  --radius-panel: 20px;
   --radius-pill: 100px;
   --radius-circle: 9999px;
 
@@ -675,7 +686,7 @@ Contoh microcopy:
   --space-16: 64px;
 
   /* Typography */
-  --font-family: "Optimistic VF", "Montserrat", Helvetica, Arial, sans-serif;
+  --font-family: var(--font-inter), "Optimistic VF", "Montserrat", Helvetica, Arial, sans-serif;
   --text-body: 16px;
   --text-small: 14px;
   --text-caption: 12px;

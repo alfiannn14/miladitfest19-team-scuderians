@@ -38,7 +38,7 @@ export class RegisterController {
   constructor(private readonly registerService: RegisterService) {}
 
   @Post('register')
-  @Throttle({ default: { limit: 3, ttl: 60 } })
+  @Throttle({ default: { limit: 3, ttl: 60_000 } })
   @UseInterceptors(
     FileFieldsInterceptor(
       [

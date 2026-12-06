@@ -33,7 +33,7 @@ export class VerificationController {
   constructor(private readonly verificationService: VerificationService) {}
 
   @Get()
-  @Throttle({ default: { limit: 30, ttl: 60 } })
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   async listVerificationQueue(
     @Query() query: ListVerificationQueueQuery,
   ): Promise<AdminSubmissionListResponse> {
@@ -41,7 +41,7 @@ export class VerificationController {
   }
 
   @Get(':id')
-  @Throttle({ default: { limit: 30, ttl: 60 } })
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   async getVerificationSubmissionForReview(
     @Param('id') id: string,
   ): Promise<AdminSubmissionDetailResponse> {
@@ -49,7 +49,7 @@ export class VerificationController {
   }
 
   @Get(':submissionId/documents/:documentId/url')
-  @Throttle({ default: { limit: 30, ttl: 60 } })
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   async getDocumentSignedUrl(
     @Param('submissionId') submissionId: string,
     @Param('documentId') documentId: string,
@@ -58,7 +58,7 @@ export class VerificationController {
   }
 
   @Post(':id/approve')
-  @Throttle({ default: { limit: 10, ttl: 60 } })
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   async approveVerificationSubmission(
     @Param('id') id: string,
     @Body() body: ApproveSubmissionRequest,
@@ -76,7 +76,7 @@ export class VerificationController {
   }
 
   @Post(':id/reject')
-  @Throttle({ default: { limit: 10, ttl: 60 } })
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   async rejectVerificationSubmission(
     @Param('id') id: string,
     @Body() body: RejectSubmissionRequest,

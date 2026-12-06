@@ -1,32 +1,32 @@
-'use client';
-
-import { useSession } from '@/lib/session';
 import Link from 'next/link';
-
-const STATUS_LABELS: Record<string, string> = {
-  MENUNGGU_PENINJAUAN: 'Menunggu Peninjauan',
-  TERVERIFIKASI: 'Terverifikasi',
-  DITOLAK: 'Ditolak',
-  PERLU_PERBAIKAN: 'Perlu Perbaikan',
-};
+import { ROUTES } from '@/lib/routes';
 
 export function VerificationBanner() {
-  const { user } = useSession();
-
-  if (!user?.user || user.user.role !== 'PENGAJAR') return null;
-  const status = user.teacherProfile?.verificationStatus;
-  if (status === 'TERVERIFIKASI') return null;
-
   return (
-    <div className="border border-hairline bg-amber-50 px-4 py-3">
-      <div className="max-w-[1280px] mx-auto flex items-center gap-3 text-sm">
-        <span className="text-orange-800 font-medium">Perhatian:</span>
-        <span className="text-ink">
-          Akun pengajar Anda berstatus{' '}
-          <span className="font-semibold text-orange-800">{STATUS_LABELS[status ?? ''] ?? '-'}</span>.
-        </span>{' '}
-        <Link href="/akun/verifikasi" className="text-primary font-medium hover:underline">
-          Lihat detail verifikasi
+    <div className="border-b border-warning/30 bg-warning-bg px-4 py-2.5">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-2 text-sm text-ink">
+        <svg
+          className="h-4 w-4 shrink-0 text-attention"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+          />
+        </svg>
+        <span>
+          Akun Anda belum terverifikasi. Lengkapi dokumen untuk tampil di pencarian.
+        </span>
+        <Link
+          href={ROUTES.pengajar.verifikasi}
+          className="font-semibold text-primary hover:underline"
+        >
+          Lengkapi
         </Link>
       </div>
     </div>

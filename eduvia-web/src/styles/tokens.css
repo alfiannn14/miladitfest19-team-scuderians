@@ -1,84 +1,88 @@
 /* ==========================================================================
-   EduVia — Design System Tokens
-   Sumber: DESIGN.md (Bagian 3–6, 14)
+   EduVia — Design System Tokens (Premium Modern EdTech)
+   Sumber: DESIGN.md
    Semua token didefinisikan sebagai CSS custom properties dan
-   diekpos ke dalam @theme Tailwind v4 agar bisa dipakai langsung
-   sebagai kelas utilitas (bg-primary, text-ink-deep, radius-card, dll).
+   diekspos ke @theme Tailwind v4 agar bisa dipakai langsung
+   sebagai kelas utilitas (bg-primary, text-ink-deep, rounded-card, dll).
    ========================================================================== */
 
 @layer base {
   :root {
     /* ----------------------------------------------------------------
-       Brand & action (Bagian 3.1)
+       Brand & action
        ---------------------------------------------------------------- */
-    --color-primary: #0064E0;
-    --color-primary-deep: #0457CB;
-    --color-primary-soft: #EAF3FF;
-    --color-on-primary: #FFFFFF;
-    --color-ink-button: #000000;
-    --color-fb-blue: #1876F2;
+    --color-primary: #2563eb;
+    --color-primary-deep: #1d4ed8;
+    --color-primary-soft: #eff6ff;
+    --color-on-primary: #ffffff;
+    --color-accent: #06b6d4;
+    --color-accent-soft: #cffafe;
+    --color-ink-button: #0f172a;
 
     /* ----------------------------------------------------------------
-       Surface (Bagian 3.2)
+       Surface
        ---------------------------------------------------------------- */
-    --color-canvas: #FFFFFF;
-    --color-surface-soft: #F1F4F7;
-    --color-surface-blue: #F4F8FF;
-    --color-hairline: #CED0D4;
-    --color-hairline-soft: #DEE3E9;
+    --color-background: #f8fafc;
+    --color-canvas: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f1f5f9;
+    --color-surface-blue: #eff6ff;
+    --color-hairline: #e2e8f0;
+    --color-hairline-soft: #eef2f7;
 
     /* ----------------------------------------------------------------
-       Text (Bagian 3.3)
+       Text
        ---------------------------------------------------------------- */
-    --color-ink-deep: #0A1317;
-    --color-ink: #1C1E21;
-    --color-charcoal: #444950;
-    --color-slate: #4B4C4F;
-    --color-steel: #5D6C7B;
-    --color-stone: #8595A4;
-    --color-disabled-text: #BCC0C4;
+    --color-ink-deep: #0f172a;
+    --color-ink: #0f172a;
+    --color-charcoal: #334155;
+    --color-slate: #475569;
+    --color-steel: #64748b;
+    --color-ink-soft: #64748b;
+    --color-stone: #94a3b8;
+    --color-disabled-text: #cbd5e1;
 
     /* ----------------------------------------------------------------
-       Semantic (Bagian 3.4)
+       Semantic
        ---------------------------------------------------------------- */
-    --color-success: #31A24C;
-    --color-success-bg: #EAF7ED;
-    --color-attention: #F2A918;
-    --color-warning: #F7B928;
-    --color-warning-bg: #FFF5D6;
-    --color-critical: #E41E3F;
-    --color-critical-strong: #F0284A;
+    --color-success: #16a34a;
+    --color-success-bg: #dcfce7;
+    --color-attention: #d97706;
+    --color-attention-bg: #fef3c7;
+    --color-warning: #f59e0b;
+    --color-warning-bg: #fef3c7;
+    --color-critical: #dc2626;
+    --color-critical-strong: #dc2626;
+    --color-critical-bg: #fee2e2;
 
     /* ----------------------------------------------------------------
-       Typography — Font family (Bagian 4.1)
+       Typography — Font family
        ---------------------------------------------------------------- */
-    --font-sans: "Optimistic VF", Montserrat, Helvetica, Arial, "Noto Sans",
-      sans-serif;
+    --font-sans: var(--font-inter), "Optimistic VF", Montserrat, Helvetica,
+      Arial, "Noto Sans", sans-serif;
 
     /* ----------------------------------------------------------------
-       Typography — Ukuran, berat, line-height (Bagian 4.1)
-       Nilai disimpan sebagai variable agar bisa direferensikan di CSS
-       dan komponen. Kelas utilitas Tailwind ditambahkan di motion/utilities.
+       Typography — Ukuran, berat, line-height
        ---------------------------------------------------------------- */
-    --text-hero-display-size: 64px;
-    --text-hero-display-weight: 500;
-    --text-hero-display-lh: 1.16;
+    --text-hero-display-size: 60px;
+    --text-hero-display-weight: 700;
+    --text-hero-display-lh: 1.1;
 
     --text-display-lg-size: 48px;
-    --text-display-lg-weight: 500;
-    --text-display-lg-lh: 1.17;
+    --text-display-lg-weight: 700;
+    --text-display-lg-lh: 1.15;
 
     --text-heading-lg-size: 36px;
-    --text-heading-lg-weight: 500;
-    --text-heading-lg-lh: 1.28;
+    --text-heading-lg-weight: 700;
+    --text-heading-lg-lh: 1.25;
 
     --text-heading-md-size: 28px;
-    --text-heading-md-weight: 300;
-    --text-heading-md-lh: 1.21;
+    --text-heading-md-weight: 600;
+    --text-heading-md-lh: 1.28;
 
     --text-heading-sm-size: 24px;
-    --text-heading-sm-weight: 500;
-    --text-heading-sm-lh: 1.25;
+    --text-heading-sm-weight: 600;
+    --text-heading-sm-lh: 1.3;
 
     --text-subtitle-lg-size: 18px;
     --text-subtitle-lg-weight: 700;
@@ -90,11 +94,11 @@
 
     --text-body-md-bold-size: 16px;
     --text-body-md-bold-weight: 700;
-    --text-body-md-bold-lh: 1.50;
+    --text-body-md-bold-lh: 1.5;
 
     --text-body-md-size: 16px;
     --text-body-md-weight: 400;
-    --text-body-md-lh: 1.50;
+    --text-body-md-lh: 1.5;
 
     --text-body-sm-bold-size: 14px;
     --text-body-sm-bold-weight: 700;
@@ -113,16 +117,15 @@
     --text-caption-lh: 1.33;
 
     --text-button-md-size: 14px;
-    --text-button-md-weight: 700;
+    --text-button-md-weight: 600;
     --text-button-md-lh: 1.43;
 
     --text-link-md-size: 16px;
-    --text-link-md-weight: 700;
-    --text-link-md-lh: 1.50;
+    --text-link-md-weight: 600;
+    --text-link-md-lh: 1.5;
 
     /* ----------------------------------------------------------------
-       Spacing & Layout (Bagian 5.1)
-       Kelipatan 4px. 8px dan 16px ritme utama.
+       Spacing & Layout — kelipatan 4px
        ---------------------------------------------------------------- */
     --space-xxs: 4px;
     --space-xs: 8px;
@@ -139,39 +142,30 @@
     --space-hero: 120px;
 
     /* ----------------------------------------------------------------
-       Radius & Elevation (Bagian 6)
+       Radius & Elevation
        ---------------------------------------------------------------- */
-    --radius-xs: 2px;
-    --radius-sm: 4px;
-    --radius-md: 6px;
-    --radius-lg: 8px;
-    --radius-xl: 16px;
-    --radius-xxl: 24px;
-    --radius-xxxl: 32px;
-    --radius-feature: 40px;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
+    --radius-xxl: 20px;
+    --radius-xxxl: 28px;
+    --radius-feature: 36px;
     --radius-full: 100px;
     --radius-circle: 9999px;
 
-    /* Alias nama komponen untuk kemudahan pemakaian */
-    --radius-input: 8px;
-    --radius-card: 16px;
-    --radius-panel: 24px;
+    /* Alias nama komponen */
+    --radius-input: 10px;
+    --radius-card: 14px;
+    --radius-panel: 20px;
     --radius-pill: 100px;
 
-    /* ----------------------------------------------------------------
-       Elevation (Bagian 6.2) — shadow levels
-       ---------------------------------------------------------------- */
+    /* Elevation — soft, tidak berlebihan */
     --elevation-0: none;
-    --elevation-1: 0 1px 2px rgba(20, 22, 26, 0.08);
-    --elevation-2: 0 1px 4px rgba(20, 22, 26, 0.16);
-    --elevation-3: 0 4px 12px rgba(20, 22, 26, 0.12);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      /* Jika diperlukan di masa depan, surface/teks dapat disesuaikan.
-         Saat ini EduVia menggunakan kanvas putih dominan. */
-    }
+    --elevation-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --elevation-2: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --elevation-3: 0 12px 32px rgba(15, 23, 42, 0.12);
   }
 }
 
@@ -184,10 +178,13 @@
   --color-primary-deep: var(--color-primary-deep);
   --color-primary-soft: var(--color-primary-soft);
   --color-on-primary: var(--color-on-primary);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
   --color-ink-button: var(--color-ink-button);
-  --color-fb-blue: var(--color-fb-blue);
 
+  --color-background: var(--color-background);
   --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
   --color-surface-soft: var(--color-surface-soft);
   --color-surface-blue: var(--color-surface-blue);
   --color-hairline: var(--color-hairline);
@@ -198,16 +195,19 @@
   --color-charcoal: var(--color-charcoal);
   --color-slate: var(--color-slate);
   --color-steel: var(--color-steel);
+  --color-ink-soft: var(--color-ink-soft);
   --color-stone: var(--color-stone);
   --color-disabled-text: var(--color-disabled-text);
 
   --color-success: var(--color-success);
   --color-success-bg: var(--color-success-bg);
   --color-attention: var(--color-attention);
+  --color-attention-bg: var(--color-attention-bg);
   --color-warning: var(--color-warning);
   --color-warning-bg: var(--color-warning-bg);
   --color-critical: var(--color-critical);
   --color-critical-strong: var(--color-critical-strong);
+  --color-critical-bg: var(--color-critical-bg);
 
   /* Radius */
   --radius-xs: var(--radius-xs);
@@ -225,6 +225,11 @@
   --radius-card: var(--radius-card);
   --radius-panel: var(--radius-panel);
   --radius-pill: var(--radius-pill);
+
+  /* Elevation */
+  --shadow-elevation-1: var(--elevation-1);
+  --shadow-elevation-2: var(--elevation-2);
+  --shadow-elevation-3: var(--elevation-3);
 
   /* Typography */
   --font-sans: var(--font-sans);

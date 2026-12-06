@@ -22,7 +22,7 @@ export class TeacherVerificationController {
   constructor(private readonly service: TeacherVerificationService) {}
 
   @Post()
-  @Throttle({ default: { limit: 3, ttl: 60 } })
+  @Throttle({ default: { limit: 3, ttl: 60_000 } })
   @UseInterceptors(
     FileFieldsInterceptor(
       [{ name: 'ijazah', maxCount: 1 }, { name: 'sertifikat', maxCount: 5 }],

@@ -8,10 +8,21 @@ const now = new Date('2026-12-05T08:00:00+07:00');
 const booking = {
   id: 'bkg_1',
   seekerId: 'u_seeker_1',
-  teacherId: 'u_teacher_1',
-  status: 'PENDING',
-  subject: 'Matematika',
-  scheduleAt: now,
+  teacherId: 'tp_teacher_1',
+  subjectId: 'sub_1',
+  jenjang: 'SMP',
+  startAt: now,
+  durationHours: 2,
+  latitude: 0.471,
+  longitude: 101.383,
+  distanceKm: 2.4,
+  addressNote: 'Rumah Ibu Ratna',
+  hourlyRateSnapshot: 60000,
+  transportFee: 0,
+  totalPrice: 120000,
+  status: 'MENUNGGU_KONFIRMASI',
+  respondedAt: null,
+  rejectionReason: null,
   createdAt: now,
   updatedAt: now,
   seeker: {
@@ -20,10 +31,27 @@ const booking = {
     email: 'siti@mail.com',
   },
   teacher: {
-    id: 'u_teacher_1',
-    name: 'Budi',
-    email: 'budi@mail.com',
+    id: 'tp_teacher_1',
+    user: {
+      name: 'Budi',
+      email: 'budi@mail.com',
+    },
   },
+  subject: {
+    id: 'sub_1',
+    name: 'Matematika',
+  },
+};
+
+const BOOKING_INCLUDE = {
+  seeker: { select: { id: true, name: true, email: true } },
+  teacher: {
+    select: {
+      id: true,
+      user: { select: { name: true, email: true } },
+    },
+  },
+  subject: { select: { id: true, name: true } },
 };
 
 function makePrisma(overrides: any = {}) {
@@ -70,14 +98,12 @@ describe('BookingService', () => {
     expect(result.data[0].id).toBe('bkg_1');
     expect(result.data[0].seekerName).toBe('Siti');
     expect(result.data[0].teacherName).toBe('Budi');
-    expect(result.data[0].status).toBe('PENDING');
+    expect(result.data[0].subjectName).toBe('Matematika');
+    expect(result.data[0].status).toBe('MENUNGGU_KONFIRMASI');
     expect(result.meta).toEqual({ page: 1, limit: 10, total: 1 });
     expect(prisma.booking.findMany).toHaveBeenCalledWith({
       where: {},
-      include: {
-        seeker: { select: { id: true, name: true, email: true } },
-        teacher: { select: { id: true, name: true, email: true } },
-      },
+      include: BOOKING_INCLUDE,
       orderBy: { createdAt: 'desc' },
       skip: 0,
       take: 10,
@@ -90,25 +116,30 @@ describe('BookingService', () => {
     prisma.booking.count.mockResolvedValue(0);
 
     await service.listBookings({
-      status: 'CONFIRMED',
-      teacherId: 'u_teacher_1',
+      status: 'DITERIMA',
+      teacherId: 'tp_teacher_1',
       seekerId: 'u_seeker_1',
       page: '2',
       limit: '5',
     });
 
     expect(prisma.booking.findMany).toHaveBeenCalledWith({
-      where: { status: 'CONFIRMED', teacherId: 'u_teacher_1', seekerId: 'u_seeker_1' },
-      include: {
-        seeker: { select: { id: true, name: true, email: true } },
-        teacher: { select: { id: true, name: true, email: true } },
+      where: {
+        status: 'DITERIMA',
+        teacherId: 'tp_teacher_1',
+        seekerId: 'u_seeker_1',
       },
+      include: BOOKING_INCLUDE,
       orderBy: { createdAt: 'desc' },
       skip: 5,
       take: 5,
     });
     expect(prisma.booking.count).toHaveBeenCalledWith({
-      where: { status: 'CONFIRMED', teacherId: 'u_teacher_1', seekerId: 'u_seeker_1' },
+      where: {
+        status: 'DITERIMA',
+        teacherId: 'tp_teacher_1',
+        seekerId: 'u_seeker_1',
+      },
     });
   });
 
@@ -125,10 +156,7 @@ describe('BookingService', () => {
           lte: new Date('2026-12-05T23:59:59.999+07:00'),
         },
       },
-      include: {
-        seeker: { select: { id: true, name: true, email: true } },
-        teacher: { select: { id: true, name: true, email: true } },
-      },
+      include: BOOKING_INCLUDE,
       orderBy: { createdAt: 'desc' },
       skip: 0,
       take: 10,
@@ -143,7 +171,9 @@ describe('BookingService', () => {
   });
 
   it('melempar VALIDATION_ERROR saat status tidak valid', async () => {
-    await expect(service.listBookings({ status: 'DRAFT' as any })).rejects.toMatchObject({
+    await expect(
+      service.listBookings({ status: 'DRAFT' as any }),
+    ).rejects.toMatchObject({
       code: 'VALIDATION_ERROR',
       status: HttpStatus.UNPROCESSABLE_ENTITY,
     });

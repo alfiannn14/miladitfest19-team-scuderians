@@ -66,7 +66,7 @@ export async function approveSubmission(
 }
 
 /* ------------------------------------------------------------------ */
-/| TOLAK PENGAJUAN                                                    */
+/* TOLAK PENGAJUAN                                                    */
 /* ------------------------------------------------------------------ */
 export async function rejectSubmission(
   id: string,
@@ -131,6 +131,42 @@ export async function getDocumentSignedUrl(
 ): Promise<SignedUrlResponse> {
   const response = await api.get<SignedUrlResponse>(
     `/api/admin/verification-submissions/${submissionId}/documents/${documentId}/url`,
+  );
+  return response.data;
+}
+
+/* ------------------------------------------------------------------ */
+/* RIWAYAT & DETAIL PENGAJUAN (PENGAJAR)                              */
+/* ------------------------------------------------------------------ */
+export interface MySubmissionListResponse {
+  data: Array<{
+    id: string;
+    status: string;
+    submittedAt: string;
+    reviewedAt: string | null;
+    adminNote: string | null;
+  }>;
+  meta: { page: number; limit: number; total: number; totalPages?: number };
+}
+
+export async function listMySubmissions(query?: {
+  page?: string;
+  limit?: string;
+}): Promise<MySubmissionListResponse> {
+  const params = new URLSearchParams();
+  if (query?.page) params.set('page', query.page);
+  if (query?.limit) params.set('limit', query.limit);
+  const response = await api.get<MySubmissionListResponse>(
+    `/api/teachers/me/verification-submissions?${params.toString()}`,
+  );
+  return response.data;
+}
+
+export async function getMySubmission(
+  id: string,
+): Promise<TeacherSubmissionResponse> {
+  const response = await api.get<TeacherSubmissionResponse>(
+    `/api/teachers/me/verification-submissions/${id}`,
   );
   return response.data;
 }

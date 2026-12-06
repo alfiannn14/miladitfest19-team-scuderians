@@ -18,7 +18,9 @@ import type { TokenPairResponse } from "./dto/token-pair-response.dto.js";
 import type { CurrentUserResponse } from "./dto/current-user-response.dto.js";
 import { AuthError } from "./auth.exception.js";
 
-const RATE_LIMIT = { limit: 3, ttl: 60 };
+// ttl dalam milidetik (lihat @nestjs/throttler).
+const RATE_LIMIT = { limit: 3, ttl: 60_000 };
+const ME_RATE_LIMIT = { limit: 60, ttl: 60_000 };
 
 @Controller("auth")
 export class AuthController {
@@ -97,7 +99,7 @@ export class AuthController {
 
   @Get("me")
   @UseGuards(AuthGuard)
-  @Throttle({ default: { limit: RATE_LIMIT.limit, ttl: RATE_LIMIT.ttl } })
+  @Throttle({ default: { limit: ME_RATE_LIMIT.limit, ttl: ME_RATE_LIMIT.ttl } })
   async me(@Req() req: AuthenticatedRequest): Promise<CurrentUserResponse> {
     const userId = req.user?.userId;
     if (!userId) {

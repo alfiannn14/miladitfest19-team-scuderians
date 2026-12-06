@@ -48,18 +48,9 @@ export class AuthService {
       );
     }
 
-    // Pengajar harus sudah diverifikasi oleh admin sebelum bisa login
-    if (
-      user.role === 'PENGAJAR' &&
-      (!user.teacherProfile || user.teacherProfile.verificationStatus !== 'TERVERIFIKASI')
-    ) {
-      throw new AuthError(
-        'TEACHER_NOT_VERIFIED',
-        'Akun pengajar belum diverifikasi oleh administrator',
-        HttpStatus.FORBIDDEN,
-      );
-    }
-
+    // Pengajar yang belum terverifikasi tetap boleh login agar dapat melengkapi
+    // profil, mengelola bidang ajar/jadwal, dan memperbaiki pengajuan verifikasi.
+    // Visibilitas di pencarian/booking tetap dibatasi oleh verificationStatus.
     return this.buildSessionResponse(user);
   }
 

@@ -23,13 +23,13 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
-  @Throttle({ default: { limit: 30, ttl: 60 } })
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   async listUsers(@Query() query: ListUsersQuery) {
     return this.usersService.listUsers(query);
   }
 
   @Patch(':userId')
-  @Throttle({ default: { limit: 10, ttl: 60 } })
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   async updateUserStatus(
     @Param('userId') userId: string,
     @Body() body: UpdateUserStatusRequest,

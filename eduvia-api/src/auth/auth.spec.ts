@@ -93,14 +93,17 @@ describe("AuthService", () => {
       });
     });
 
-    it("menolak login PENGAJAR yang belum diverifikasi dengan TEACHER_NOT_VERIFIED (403)", async () => {
+    it("mengizinkan login PENGAJAR yang belum terverifikasi (akses terbatas)", async () => {
       const pengajarBelumTerveifikasi = { ...baseUser, role: "PENGAJAR", teacherProfile: { id: "tp_2", verificationStatus: "MENUNGGU_PENINJAUAN" } };
       prisma.user.findUnique.mockResolvedValue(pengajarBelumTerveifikasi);
+      prisma.refreshToken.create.mockResolvedValue({ id: "rt_1" });
       vi.spyOn(bcrypt, "compare").mockResolvedValue(true);
 
-      await expect(service.login("belum@mail.com", "rahasia123")).rejects.toMatchObject({
-        code: "TEACHER_NOT_VERIFIED",
-        status: HttpStatus.FORBIDDEN,
+      const res = await service.login("belum@mail.com", "rahasia123");
+
+      expect(res.data.teacherProfile).toMatchObject({
+        id: "tp_2",
+        verificationStatus: "MENUNGGU_PENINJAUAN",
       });
     });
   });

@@ -1,3 +1,10 @@
+export type AdminBookingStatus =
+  | 'MENUNGGU_KONFIRMASI'
+  | 'DITERIMA'
+  | 'DITOLAK'
+  | 'SELESAI'
+  | 'DIBATALKAN';
+
 export interface AdminBookingListItem {
   id: string;
   seekerId: string;
@@ -6,9 +13,13 @@ export interface AdminBookingListItem {
   teacherId: string;
   teacherName: string;
   teacherEmail: string;
-  status: string;
-  subject: string | null;
-  scheduleAt: string | null;
+  status: AdminBookingStatus;
+  subjectId: string;
+  subjectName: string | null;
+  jenjang: string;
+  startAt: string;
+  durationHours: number;
+  totalPrice: number;
   createdAt: string;
 }
 

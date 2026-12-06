@@ -20,8 +20,8 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
           onClick={() => setRole('PENCARI')}
           className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
             role === 'PENCARI'
-              ? 'bg-primary text-white'
-              : 'text-ink-deep hover:bg-zinc-100'
+              ? 'bg-primary text-on-primary'
+              : 'text-ink-deep hover:bg-surface-soft'
           }`}
         >
           Orang Tua / Wali (Pencari)
@@ -30,8 +30,8 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
           onClick={() => setRole('PENGAJAR')}
           className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
             role === 'PENGAJAR'
-              ? 'bg-primary text-white'
-              : 'text-ink-deep hover:bg-zinc-100'
+              ? 'bg-primary text-on-primary'
+              : 'text-ink-deep hover:bg-surface-soft'
           }`}
         >
           Tutor (Pengajar)

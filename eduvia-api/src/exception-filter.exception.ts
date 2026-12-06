@@ -1,4 +1,12 @@
-import { ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  HttpException,
+  HttpStatus,
+  Logger,
+} from '@nestjs/common';
+import type { Request, Response } from 'express';
 
 /**
  * Enum error codes yang konsisten dengan ErrorCode di OpenAPI Spec (kebersihan kontrak).
@@ -10,8 +18,12 @@ export enum ErrorCode {
   UNAUTHENTICATED = 'UNAUTHENTICATED',
   FORBIDDEN = 'FORBIDDEN',
   NOT_FOUND = 'NOT_FOUND',
+  BAD_REQUEST = 'BAD_REQUEST',
+  VALIDATION_ERROR = 'VALIDATION_ERROR',
+  USER_NOT_FOUND = 'USER_NOT_FOUND',
   NO_TEACHER_AVAILABLE = 'NO_TEACHER_AVAILABLE',
   EMAIL_ALREADY_USED = 'EMAIL_ALREADY_USED',
+  SUBMISSION_NOT_REVISABLE = 'SUBMISSION_NOT_REVISABLE',
   SCHEDULE_CONFLICT = 'SCHEDULE_CONFLICT',
   INVALID_STATUS_TRANSITION = 'INVALID_STATUS_TRANSITION',
   SUBMISSION_ALREADY_PENDING = 'SUBMISSION_ALREADY_PENDING',
@@ -29,6 +41,7 @@ export enum ErrorCode {
   CHECKLIST_INCOMPLETE = 'CHECKLIST_INCOMPLETE',
   NOTE_REQUIRED = 'NOTE_REQUIRED',
   CANNOT_DEACTIVATE_SELF = 'CANNOT_DEACTIVATE_SELF',
+  METHOD_NOT_ALLOWED = 'METHOD_NOT_ALLOWED',
   RATE_LIMITED = 'RATE_LIMITED',
   INTERNAL_ERROR = 'INTERNAL_ERROR',
 }
@@ -40,8 +53,12 @@ const statusCodes: Record<string, number> = {
   [ErrorCode.UNAUTHENTICATED]: 401,
   [ErrorCode.FORBIDDEN]: 403,
   [ErrorCode.NOT_FOUND]: 404,
+  [ErrorCode.BAD_REQUEST]: 400,
+  [ErrorCode.VALIDATION_ERROR]: 422,
+  [ErrorCode.USER_NOT_FOUND]: 404,
   [ErrorCode.NO_TEACHER_AVAILABLE]: 404,
   [ErrorCode.EMAIL_ALREADY_USED]: 422,
+  [ErrorCode.SUBMISSION_NOT_REVISABLE]: 409,
   [ErrorCode.SCHEDULE_CONFLICT]: 409,
   [ErrorCode.INVALID_STATUS_TRANSITION]: 409,
   [ErrorCode.SUBMISSION_ALREADY_PENDING]: 409,
@@ -53,29 +70,69 @@ const statusCodes: Record<string, number> = {
   [ErrorCode.OUT_OF_SERVICE_AREA]: 422,
   [ErrorCode.OUTSIDE_AVAILABILITY]: 422,
   [ErrorCode.CANNOT_DEACTIVATE_SELF]: 422,
+  [ErrorCode.METHOD_NOT_ALLOWED]: 405,
   [ErrorCode.RATE_LIMITED]: 429,
   [ErrorCode.INTERNAL_ERROR]: 500,
 };
 
 /**
- * Filter global yang menangkap semua kesalahan dan mengubahnya menjadi HttpException
- * dengan statusCode dan code sesuai ErrorCode di OpenAPI.
+ * Filter global yang menangkap semua kesalahan dan mengubahnya menjadi respons
+ * dengan `statusCode`, `code`, dan `message` yang konsisten dengan OpenAPI.
+ *
+ * `HttpException` yang sudah memiliki bentuk respons sendiri diteruskan apa adanya
+ * agar kontrak endpoint yang sudah berjalan tidak berubah.
  */
+@Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
-  filter(
-    context: ExecutionContext,
-    error: unknown,
-    host: ArgumentsHost,
-  ): Promise<HttpException> {
-    return this.catch(host);
-  },
+  private readonly logger = new Logger(GlobalExceptionFilter.name);
 
-  catch(host: ArgumentsHost): Promise<HttpException> {
-    const err = host?.error;
+  catch(exception: unknown, host: ArgumentsHost): void {
+    const ctx = host.switchToHttp();
+    const response = ctx.getResponse<Response>();
+    const request = ctx.getRequest<Request>();
+
+    if (exception instanceof HttpException) {
+      const status = exception.getStatus();
+      const body = exception.getResponse();
+
+      const payload =
+        typeof body === 'string'
+          ? {
+              statusCode: status,
+              code:
+                status === HttpStatus.TOO_MANY_REQUESTS
+                  ? ErrorCode.RATE_LIMITED
+                  : ErrorCode.BAD_REQUEST,
+              message: body,
+            }
+          : body;
+
+      response.status(status).json(payload);
+      return;
+    }
+
     const code =
-      err instanceof Error ? ((err as { code?: string }).code ?? '') : '';
-    const statusCode = statusCodes[code] ?? 500;
-    const message = err instanceof Error ? err.message : String(err);
-    return new HttpException(statusCode, code, message);
-  },
+      exception instanceof Error
+        ? (exception as { code?: string }).code
+        : undefined;
+    const mappedStatus = code ? statusCodes[code] : undefined;
+    const isServerError = mappedStatus === undefined;
+
+    if (isServerError) {
+      this.logger.error(
+        `${request?.method ?? 'UNKNOWN'} ${request?.url ?? ''} - ${
+          exception instanceof Error ? exception.message : String(exception)
+        }`,
+        exception instanceof Error ? exception.stack : undefined,
+      );
+    }
+
+    response.status(mappedStatus ?? HttpStatus.INTERNAL_SERVER_ERROR).json({
+      statusCode: mappedStatus ?? HttpStatus.INTERNAL_SERVER_ERROR,
+      code: isServerError ? ErrorCode.INTERNAL_ERROR : code,
+      message: isServerError
+        ? 'Terjadi kesalahan pada server'
+        : (exception as Error).message,
+    });
+  }
 }

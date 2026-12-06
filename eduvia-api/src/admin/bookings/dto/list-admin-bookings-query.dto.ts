@@ -1,6 +1,13 @@
+export type AdminBookingStatus =
+  | 'MENUNGGU_KONFIRMASI'
+  | 'DITERIMA'
+  | 'DITOLAK'
+  | 'SELESAI'
+  | 'DIBATALKAN';
+
 export interface ListAdminBookingsQuery {
   date?: string;
-  status?: 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED';
+  status?: AdminBookingStatus;
   teacherId?: string;
   seekerId?: string;
   page?: string;

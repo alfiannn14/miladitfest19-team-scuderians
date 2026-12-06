@@ -16,10 +16,11 @@ const MAX_LIMIT = 100;
 const TIMEZONE_OFFSET = '+07:00'; // Asia/Jakarta
 
 const VALID_STATUSES = [
-  'PENDING',
-  'CONFIRMED',
-  'COMPLETED',
-  'CANCELLED',
+  'MENUNGGU_KONFIRMASI',
+  'DITERIMA',
+  'DITOLAK',
+  'SELESAI',
+  'DIBATALKAN',
 ] as const;
 
 @Injectable()
@@ -88,7 +89,13 @@ export class BookingService {
         where,
         include: {
           seeker: { select: { id: true, name: true, email: true } },
-          teacher: { select: { id: true, name: true, email: true } },
+          teacher: {
+            select: {
+              id: true,
+              user: { select: { name: true, email: true } },
+            },
+          },
+          subject: { select: { id: true, name: true } },
         },
         orderBy: { createdAt: 'desc' },
         skip,
@@ -103,11 +110,15 @@ export class BookingService {
       seekerName: b.seeker.name,
       seekerEmail: b.seeker.email,
       teacherId: b.teacher.id,
-      teacherName: b.teacher.name,
-      teacherEmail: b.teacher.email,
-      status: b.status,
-      subject: b.subject,
-      scheduleAt: b.scheduleAt?.toISOString() ?? null,
+      teacherName: b.teacher.user.name,
+      teacherEmail: b.teacher.user.email,
+      status: b.status as AdminBookingListItem['status'],
+      subjectId: b.subject.id,
+      subjectName: b.subject.name,
+      jenjang: b.jenjang,
+      startAt: b.startAt.toISOString(),
+      durationHours: b.durationHours,
+      totalPrice: b.totalPrice,
       createdAt: b.createdAt.toISOString(),
     }));
 

@@ -65,32 +65,44 @@ model User {
   refreshTokens     RefreshToken[]
   reviewedSubmissions VerificationSubmission[] @relation("Reviewer")
   bookingsAsSeeker    Booking[]                @relation("Seeker")
-  bookingsAsTeacher   Booking[]                @relation("Teacher")
   avatar              String?
 }
 
 enum BookingStatus {
-  PENDING
-  CONFIRMED
-  COMPLETED
-  CANCELLED
+  MENUNGGU_KONFIRMASI
+  DITERIMA
+  DITOLAK
+  SELESAI
+  DIBATALKAN
 }
 
 model Booking {
   id          String       @id @default(cuid())
   seekerId    String
-  seeker      User         @relation("Seeker", fields: [seekerId], references: [id], onDelete: Cascade)
+  seeker      User         @relation("Seeker", fields: [seekerId], references: [id], onDelete: Restrict)
   teacherId   String
-  teacher     User         @relation("Teacher", fields: [teacherId], references: [id], onDelete: Cascade)
-  status      BookingStatus @default(PENDING)
-  subject     String?
-  scheduleAt  DateTime?
+  teacher     TeacherProfile @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  subjectId   String
+  subject     Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  jenjang     Jenjang
+  startAt     DateTime
+  durationHours Int
+  latitude    Float
+  longitude   Float
+  distanceKm  Float?
+  addressNote String?
+  hourlyRateSnapshot Int
+  transportFee Int       @default(0)
+  totalPrice  Int
+  status      BookingStatus @default(MENUNGGU_KONFIRMASI)
+  respondedAt DateTime?
+  rejectionReason String?
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 
-  @@index([seekerId])
-  @@index([teacherId])
-  @@index([status])
+  @@index([seekerId, status])
+  @@index([teacherId, status])
+  @@index([teacherId, startAt])
   @@index([createdAt])
 }
 
@@ -105,16 +117,19 @@ model TeacherProfile {
   bio                  String?
   education            String?
   experience           String?
+  areaLabel            String?      @map("area_label")
   serviceRadiusKm      Int            @default(5)
   hourlyRate           Float?
   baseLatitude         Float?
   baseLongitude        Float?
-  createdAt            DateTime     @default(now())
+  isAcceptingBookings  Boolean        @default(true)
+  createdAt         DateTime @default(now())
   updatedAt            DateTime     @updatedAt
 
   verificationSubmission VerificationSubmission?
   subjects             TeacherSubject[]
   availabilities       Availability[]
+  bookings             Booking[]
 }
 
 model VerificationSubmission {
@@ -175,6 +190,7 @@ model Availability {
   teacherProfileId String
   teacherProfile  TeacherProfile @relation(fields: [teacherProfileId], references: [id], onDelete: Cascade)
   day             Day
+  date            String?
   startTime       String
   endTime         String
   createdAt       DateTime @default(now())
@@ -191,6 +207,7 @@ model Subject {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   teacherSubjects TeacherSubject[]
+  bookings      Booking[]
 
   @@index([name])
   @@index([isActive])

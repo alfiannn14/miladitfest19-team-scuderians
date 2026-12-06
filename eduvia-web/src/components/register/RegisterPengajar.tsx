@@ -137,6 +137,7 @@ export function RegisterPengajar({ onSuccess }: RegisterPengajarProps) {
         required
       />
       <FileUpload
+        label="Ijazah"
         accept=".pdf,.jpg,.jpeg"
         required
         value={ijazah}
@@ -144,6 +145,7 @@ export function RegisterPengajar({ onSuccess }: RegisterPengajarProps) {
         error={errors.ijazah}
       />
       <FileUpload
+        label="Dokumen Pendukung"
         accept=".pdf,.jpg,.jpeg"
         multiple
         maxFiles={5}

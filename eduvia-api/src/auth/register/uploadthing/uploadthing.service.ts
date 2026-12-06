@@ -22,15 +22,19 @@ export class UploadthingService {
     });
     const result = await this.utapi.uploadFiles(file);
 
-    // uploadFiles dengan satu file mengembalikan UploadFileResult tunggal
+    // uploadFiles dengan satu file mengembalikan UploadFileResult tunggal.
+    // Di uploadthing v7, tiap hasil berbentuk Either: { data, error }.
     const uploaded = Array.isArray(result) ? result[0] : result;
 
-    return {
-      key: uploaded.key,
-      url: uploaded.url,
-      name: uploaded.name,
-      size: uploaded.size,
-    };
+    if (!uploaded || uploaded.error || !uploaded.data) {
+      const reason =
+        (uploaded && uploaded.error) || 'respons kosong dari UploadThing';
+      throw new Error(`Gagal mengunggah file ${fileName}: ${reason}`);
+    }
+
+    const { key, url, name, size } = uploaded.data;
+
+    return { key, url, name, size };
   }
 
   /**
